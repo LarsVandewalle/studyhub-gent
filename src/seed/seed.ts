@@ -1,4 +1,4 @@
-// The seed: puts the Campus Cycle example content into a new site's database, so the site has real
+// The seed: puts the StudyHub Ghent example content into a new site's database, so the site has real
 // pages and images to show from its very first day.
 //
 // It adds the example content ONCE PER DATABASE. After a run that finished without an error, it notes
@@ -34,7 +34,7 @@ import { CAMPUS_CYCLE, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
 import { PlainError } from '../lib/plainError'
 import { richText } from './richText'
 
-// true: a new site starts with the Campus Cycle example. Set it to false before your first deploy to
+// true: a new site starts with the StudyHub Ghent example. Set it to false before your first deploy to
 // start from an empty site (only the first editor is created) and add your own content in /admin. After
 // your first deploy, changing it changes nothing: delete the example records in /admin instead (they
 // do not come back).
@@ -85,32 +85,41 @@ const PHOTO_CREDITS = [
 ]
 
 export const PAGES = [
-  {
-    title: 'Campus Cycle',
+    {
+    title: 'A place to focus.',
     slug: 'home',
-    // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
     intro:
-      'Campus Cycle is the bicycle repair service at the college. Bring your bicycle for a check or a repair.',
-    // No body: everything else on the home page comes from its own record: the clinic, and the pricing
-    // rule from the Site facts global.
+      'Studying alone or working on a group project? Find a room that suits your needs and book an available one-hour slot.',
   },
   {
-    title: 'About Campus Cycle',
+    title: 'About StudyHub Ghent',
     slug: 'about',
-    intro: 'Who we are, what we do and where to find us.',
+    intro: 'Five students who know how difficult it can be to find a place to study together.',
     body: richText([
       {
         paragraph:
-          'Campus Cycle is a fictional bicycle repair service at a college. Two staff members run it.',
+          'During exam periods, finding a free table in the library can be difficult. When working on a group project, you also need to know whether a room has a whiteboard or enough power outlets.',
       },
-      { heading: 'Checks and repairs' },
-      // No times here: the clinic's own page shows them from its record, once it is open.
       {
-        paragraph: 'Bring your bicycle for a check or a repair. When the repair clinic is open, you first book a time slot on its page.',
+        paragraph:
+          'StudyHub Ghent aims to bring this information together in one place. Our goal is to help students find suitable study rooms, check their capacity and equipment, and book an available time slot.',
+      },
+      { heading: 'Meet the team' },
+      {
+        list: [
+          'Lars: repository and releases',
+          'Matties: content model and reservations',
+          'Casper: design and accessibility',
+          'Stan: search and filtering',
+          'Daan: research and testing',
+        ],
+      },
+      { heading: 'About this project' },
+      {
+        paragraph:
+          'StudyHub Ghent is a practice project for the Creating Value with Websites course at Ghent University. It is not a real reservation service operated by Ghent University.',
       },
       { heading: 'Where to find us' },
-      // A link, not the address: the Contact page shows the place from the Site facts global.
       { paragraph: ['See the ', { text: 'Contact page', url: '/contact' }, '.'] },
       { heading: 'Photo credits' },
       { paragraph: 'The photos on this site come from Wikimedia Commons:' },
@@ -127,13 +136,15 @@ export const PAGES = [
   {
     title: 'Contact',
     slug: 'contact',
-    intro: 'Questions about the repair clinic? Send us an e-mail.',
-    // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
+    intro: 'A question about the project?',
     body: richText([
-      { paragraph: 'There is no contact form on this site: send an e-mail instead.' },
       {
         paragraph:
-          'This site is a practice project, so the e-mail address above is not a real one: it ends in .example, a name set aside for examples, and nothing sent to it arrives anywhere.',
+          'StudyHub Ghent is a student project. The email address shown on this page is fictional. Messages sent to it will not be delivered.',
+      },
+      {
+        paragraph:
+          'Please do not share real personal information through this website.',
       },
     ]),
   },
@@ -190,7 +201,7 @@ function sameImage(stored: string | null | undefined, wanted: string): boolean {
 }
 
 /**
- * Adds the Campus Cycle example content that is missing, and leaves everything that exists alone.
+ * Adds the StudyHub Ghent example content that is missing, and leaves everything that exists alone.
  * Returns how many records it created and how many it found already there.
  *
  * `env` is where it looks for VERCEL and BLOB_READ_WRITE_TOKEN (normally process.env; a test can pass
