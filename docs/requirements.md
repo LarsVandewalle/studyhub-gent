@@ -1,48 +1,24 @@
 # Requirements
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
+**Written by:** Lars  
+**Project:** StudyHub Ghent  
+**Team:** 5 – T05-P266
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A student can reserve an available study room for one hour using made-up personal details and receive confirmation that the reservation has been saved. | Task 1: students need to secure a place to study, as defined in the project brief. | Open `/rooms`, select an available room and time slot, enter made-up details and submit the reservation. Verify that a confirmation appears and that the reservation is recorded in `/admin`. | not yet: study room reservation flow not completed |
+| R2 | A student can see the maximum capacity of each study room before making a reservation. | Tasks 1 and 2: students need to know whether a room can accommodate their group. | Open the detail page of each room and verify that its maximum capacity is displayed and matches the information in `/admin`. | not yet: capacity field not built |
+| R3 | A student cannot reserve a room for a time slot that is already fully booked or has expired. | Task 1: students and administrators need reliable availability information. | Reserve an available time slot with made-up details. Attempt another reservation for the same slot and verify that no second reservation is accepted. Repeat with an expired slot. | not yet: live study room booking check required |
+| R4 | A student can find out which facilities and equipment are available in a study room. | Task 2: students need equipment information before choosing a room. | Open a room detail page and verify that its equipment is displayed correctly. Open an equipment detail page and check its description. | not yet: equipment collection not built |
+| R5 | A student can browse an overview of the available study rooms and open their individual detail pages. | Task 2: students need a clear overview of their options. | Open `/rooms` and verify that each room has a name, capacity and a working link to its detail page. | not yet: study room overview not built |
+| R6 | A student can discover which rooms provide a particular piece of equipment. | Task 2: students need to identify rooms that meet their equipment requirements. | Open the whiteboard equipment page and verify that it links to every room containing a whiteboard and does not include rooms without one. | not yet: room-equipment relationship not built |
+| R7 | A student can filter the room overview according to the facilities they require. | Task 2: students need to find suitable rooms without opening every individual room. Validate this need during user testing. | Open `/rooms`, select the whiteboard filter and verify that only rooms with a whiteboard remain visible. Clear the filter and verify that all rooms return. | not yet: equipment filtering not built |
+| R8 | A student receives a clear explanation when no room matches their selected requirements and can return to the complete overview. | Task 2: students need to understand an empty search result and recover from it. | Select a combination of filters that no room satisfies. Verify that an understandable no-results message appears and that clearing the filters restores the room overview. | not yet: empty results state not built |
+| R9 | A student can specify the number of people in their group, and a reservation exceeding the room's maximum capacity is rejected. | Task 1: students need enough space for their group, and the study centre must prevent unsuitable reservations. | Open a room with a capacity of four. Attempt to reserve it for five people and verify that no booking is saved. Repeat with four people and verify that an otherwise valid reservation is accepted. | not yet: group size and capacity validation not built |
+| R10 | A student can identify the date, starting time, duration and availability of a room's reservation slots before booking. | Task 1: students need to know exactly when they can use their reserved room. | Open a room detail page and verify that future time slots display their date and time, last one hour and communicate whether they can be booked. | not yet: study room time slots and booking text not completed |
+| R11 | A student can understand the geographical context of the fictional study centre in Ghent without being misled into believing that it has a real address. | Users need location information before planning a visit. | Open `/contact` and verify that the map shows Ghent, that the fictional nature of the study centre is clear and that an accessible alternative map link is available. | not yet: map not built |
+| R12 | A student can find instructions, opening hours and information about the reservation process. | Tasks 1 and 2: students need practical information before selecting and reserving a room. | Open `/how-it-works` and `/opening-hours`. Verify that both pages explain the relevant information clearly and that the information matches the configured room availability. | not yet: information pages not built |
+| R13 | A user can complete both primary user tasks using a keyboard alone, with visible keyboard focus and correctly labelled form fields. | Accessibility: users must not depend on a mouse to use the service. | Starting from the homepage, use Tab, Shift+Tab, Enter and Space to find a room, apply filters and complete a reservation. Verify that focus remains visible and form fields have understandable labels. | not yet: complete user tasks and accessibility check required |
+| R14 | A user can read and use the website on a mobile screen without horizontal scrolling, and meaningful images have appropriate alternative text. | Accessibility: students need to use the service on mobile and desktop devices. | Open the homepage, room overview, room details and reservation form at viewport widths of 390 px and 1100 px. Verify readability, usable controls, no horizontal overflow and appropriate image alternative text. | not yet: complete responsive design and verification required |
+| R15 | A user understands that the website is a fictional practice project, reservations are free and real personal information must not be submitted. | Privacy and trust: the course requires made-up test data, no payments and transparent communication. | Open the homepage, contact page, privacy page and reservation form. Verify that the fictional nature of the service, free reservations and made-up data instructions are clearly communicated. Check that the privacy information matches the data collected. | not yet: initial notices present; final booking and privacy verification required |
+| R16 | A user can open the main pages without unnecessary delays. | Performance: students should be able to find and reserve a room efficiently, including on mobile devices. | Run Lighthouse in mobile mode on the live homepage and room overview. Verify a performance score of at least 80 and investigate any major performance problems. | not yet: final performance measurement required |
