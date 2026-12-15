@@ -7,6 +7,7 @@ import * as migration_20261004_222941_members_area from './20261004_222941_membe
 import * as migration_20261215_144733_remove_example from './20261215_144733_remove_example';
 import * as migration_20261215_183301_room_capacity from './20261215_183301_room_capacity';
 import * as migration_20261215_190205_equipment from './20261215_190205_equipment';
+import * as migration_20261215_194037_room_equipment from './20261215_194037_room_equipment';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261215_190205_equipment.up,
     down: migration_20261215_190205_equipment.down,
-    name: '20261215_190205_equipment'
+    name: '20261215_190205_equipment',
+  },
+  {
+    up: migration_20261215_194037_room_equipment.up,
+    down: migration_20261215_194037_room_equipment.down,
+    name: '20261215_194037_room_equipment'
   },
 ];
