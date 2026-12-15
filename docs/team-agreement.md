@@ -1,6 +1,6 @@
 # Team agreement
 
-**Project:** StudyHub Gent  
+**Project:** StudyHub Ghent  
 **Team:** 5  
 **Team code:** T05-P266
 
