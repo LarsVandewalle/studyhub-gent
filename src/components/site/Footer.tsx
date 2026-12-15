@@ -1,11 +1,5 @@
-// What this is: the bottom of every page: what Campus Cycle is, the small print links (with Contact,
-// where the place and the e-mail address are), and one honest line saying the site is a made-up example.
-//
-// It reads nothing from the database on purpose: it is on every page, the "not found" page too, and
-// that page must still work when the database does not answer. That is why the place and the e-mail
-// are on the Contact page (from the Site facts global in /admin), not here.
-//
-// What to change for your own site: the short description, the links and the last line, below.
+// What this is: the bottom of every page, including the site description,
+// navigation links and a notice explaining that this is a fictional project.
 import Link from 'next/link'
 import { SITE_NAME } from '@/content/campus-cycle'
 
@@ -21,7 +15,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-page gap-block px-gutter py-12 sm:grid-cols-[2fr_1fr]">
         <div className="grid content-start gap-2">
           <p className="font-heading text-xl font-black">{SITE_NAME}</p>
-          <p className="max-w-[32ch] text-ink-soft">Bicycle repair and maintenance workshops at the college.</p>
+          <p className="max-w-[32ch] text-ink-soft">Find and book a study room in Ghent for free.</p>
         </div>
         <nav aria-label="Footer" className="grid content-start gap-2">
           <h2 className="text-sm font-bold tracking-[0.08em] uppercase">More</h2>
