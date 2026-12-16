@@ -33,10 +33,12 @@ export function formatWhen({ day, startTime, endTime, latestEnd }: When): string
  * confirmation all use this, so a slot reads the same everywhere.
  */
 export function formatSlotTime(startsAt: string | Date): string {
-  const date = new Date(startsAt)
-  const day = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long' }).format(date)
-  const time = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)
-  return `${day}, ${time}`
+  const start = new Date(startsAt)
+  // Every booking lasts one hour, so the end is always one hour after the start.
+  const end = new Date(start.getTime() + 60 * 60 * 1000)
+  const day = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long' }).format(start)
+  const clock = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  return `${day}, ${clock.format(start)}–${clock.format(end)}`
 }
 
 /** How many places a time slot still has, in words: "2 places left", "1 place left" or "Full". */

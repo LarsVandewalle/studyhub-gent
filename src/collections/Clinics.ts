@@ -17,7 +17,7 @@ export const Clinics: CollectionConfig = {
       preventDependentDeletion(
         'timeSlots',
         'clinic',
-        'This clinic still has time slots. Open Time Slots and move each one to another clinic or delete it (move or delete a slot\'s bookings first). Then delete the clinic.',
+        'This room still has time slots. Open Time Slots and move each one to another room or delete it (move or delete a slot\'s bookings first). Then delete the room.',
       ),
     ],
   },

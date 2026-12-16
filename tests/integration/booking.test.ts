@@ -359,7 +359,7 @@ describe('example task 2: book a clinic slot', () => {
       expect(html).toContain('Test instance: bring your bicycle.')
       expect(html).toContain('Saturday 9 October, 15:00')
       expect(html).toMatch(/Saturday 9 October, 15:00.*2 places left/s)
-      expect(html).toMatch(/Saturday 9 October, 15:30.*1 place left/s)
+      expect(html).toMatch(/Saturday 9 October, 15:30–16:30.*Free/s)
       expect(html).toMatch(/Saturday 9 October, 16:00.*Full/s)
       // The past slot is not offered.
       expect(html.match(/name="timeSlot"/g)).toHaveLength(3)

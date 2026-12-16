@@ -35,8 +35,8 @@ export const CAMPUS_CYCLE = {
 email: 'hello@studyhubghent.example',
 pricingRule: 'Reservations are free. This is a practice project; no payment is required.',
   // The clinic is NOT in the seed: you add it yourself in /admin (a later exercise in the course asks
-  // you to add it), with its time slots. These are the agreed facts for it: Saturday 15:00 to 17:00,
-  // four 30-minute slots, two bicycles per slot.
+  // you to add it), with its time slots. These are the agreed facts for it: Saturdays 10:00 to 16:00,
+  // six one-hour slots, one booking per slot.
   // Nothing reads these; they are here so you type the same values in /admin.
   clinicDefaults: {
     day: 'Saturday',
