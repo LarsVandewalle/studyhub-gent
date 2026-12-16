@@ -1,5 +1,7 @@
 # Test report
 
+Written by Casper (`casperbuyse`) .
+
 What you learned by watching people use your site. It is read by whoever decides whether the site can
 go live, and later by whoever improves it.
 
@@ -35,13 +37,13 @@ library. Date of the test: 6 May 2026.
 
 </td></tr></table>
 
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task:** "You and three friends are starting a group project. Use this website to book a free hour in a room where you can plan together."
+- **Who took part:** One fellow student from outside our team who had never seen the website before.
+- **Success:** The participant finds a suitable study room for four students and books an available one-hour time slot using made-up details without help, reaching the confirmation screen.
+- **Version of the site:** The live production site (`https://studyhub-gent.vercel.app`) after pull request #12 (`studyhub-style`).
+- **Device and browser:** MacBook Air (macOS) with Safari.
+- **Place:** In person on a laptop (private browsing window).
+- **Date of the test:** 16 December 2026
 
 ## What we saw
 
@@ -59,7 +61,7 @@ would ask; we watched one person.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | On the homepage, the participant immediately clicked the primary button "Find a study room". That link opened the detail page for "The Presentation Room" directly. Without looking at the "Study rooms" menu item or searching for other rooms, he selected an available hour on that page and booked "The Presentation Room". Afterwards, he stated that the booking process itself was clear, but he did not know other study rooms existed because the button sent him straight into "The Presentation Room". | The hero button "Find a study room" signals an overview or choice of rooms; routing visitors directly to one specific room hides the other rooms ("The Quiet Room" and "The Group Table") and prevents students from comparing room capacities and facilities. | We only observed one participant on a laptop; we are not sure whether students on a phone or students who check the top navigation menu first would also miss the room overview, or whether a user looking specifically for a whiteboard would navigate back to find other rooms. |
 
 ## What we changed, and the retest
 
@@ -79,10 +81,11 @@ and a child without asking.
 
 </td></tr></table>
 
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding:** 1
+- **Fixed or not fixed:** Fixed, because students clicking "Find a study room" on the homepage should see all available rooms to compare capacities and facilities instead of being sent straight to a single room.
+- **What we changed:** In `src/app/(site)/page.tsx`, changed the hero button `ButtonLink` target from `href={clinic ? `/rooms/${clinic.slug}` : '/rooms'}` to `href="/rooms"` so it always opens the study rooms overview page.
+- **Pull request:** #13
+- **Retest:** planned before the final hand-in (scheduled in Chapter 18 with a second participant outside the team).
 
 ## The release check
 
@@ -99,9 +102,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Device and browser:** Not run yet
+- **What we found with the keyboard only, and at phone width:** Not run yet
+- **Our decision:** Not run yet
 
 ## Not tested yet
 
@@ -116,4 +119,6 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+| Retest on the live site after pull request #13 | We have not yet watched a second external participant use the updated "Find a study room" button to confirm that they compare rooms on `/rooms` and choose an appropriate room intentionally. |
+| Mobile phone width (390 px / 320 px) and secondary facility-filter task with an external user | Mobile visitors might miss room details below the fold, and the facility filter (Chapter 13) is not built yet so students cannot filter rooms by a required facility. |
+| Screen reader navigation (e.g. VoiceOver on macOS/iOS) | Students relying on a screen reader could miss visual cues or status updates when selecting a time slot or submitting the booking form. |
