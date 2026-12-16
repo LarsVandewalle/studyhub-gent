@@ -1,124 +1,141 @@
 # Test report
 
-Written by Casper (`casperbuyse`) .
+**Written by:** Casper  
+**Updated by:** Lars  
+**Project:** StudyHub Ghent  
+**Team:** 5 – T05-P266  
+**Last updated:** 16 December 2026
 
-What you learned by watching people use your site. It is read by whoever decides whether the site can
-go live, and later by whoever improves it.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-The report grows in two rounds. In the first round, one person does your primary task, and you fix the
-most important problem you saw. In the second round, a person does the same task again after your
-change, and you write the release check.
+This document describes what we learned from observing a user completing the primary task on StudyHub Ghent. It also records the improvements made after the first test and outlines the remaining checks before the final hand-in.
 
 ## What was tested, and how
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** One task and one person are enough for the first round. Read the task to the person
-in the same words you write here. Name nobody: write "a fellow learner" or "a family member". With
-nobody to ask, do the task yourself in a private window, and write that nobody else was watched. The
-person uses made-up details. Write the date with its year, like 6 May 2026.
-
-**Example:** Task: "Reserve one seat for the author talk on Thursday. Use made-up details." Who took
-part: one fellow learner, who had never seen our site. Success: she reserves the seat without help.
-Version of the site: the live site. Device and browser: her own phone and its browser. Place: the
-library. Date of the test: 6 May 2026.
-
-</td></tr></table>
+### First round of user testing
 
 - **Task:** "You and three friends are starting a group project. Use this website to book a free hour in a room where you can plan together."
-- **Who took part:** One fellow student from outside our team who had never seen the website before.
-- **Success:** The participant finds a suitable study room for four students and books an available one-hour time slot using made-up details without help, reaching the confirmation screen.
-- **Version of the site:** The live production site (`https://studyhub-gent.vercel.app`) after pull request #12 (`studyhub-style`).
-- **Device and browser:** MacBook Air (macOS) with Safari.
-- **Place:** In person on a laptop (private browsing window).
-- **Date of the test:** 16 December 2026
+- **Who took part:** One fellow student from outside our team who had never used the website before.
+- **Success:** The participant finds a suitable study room for four students, reserves an available one-hour time slot using made-up information and reaches the booking confirmation page without assistance.
+- **Version of the site:** The live production website at https://studyhub-gent.vercel.app after pull request #12 (`studyhub-style`).
+- **Device and browser:** MacBook Air running macOS with Safari.
+- **Place:** In person, using a private browsing window on a laptop.
+- **Date of the test:** 16 December 2026.
+
+The purpose of the test was to observe whether a student could complete the reservation process independently and understand the information presented on the website.
+
+The task was deliberately formulated without mentioning a specific study room or navigation button. This allowed us to observe whether the website itself provided enough guidance.
 
 ## What we saw
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per finding, with at least one row. Keep three things apart: what you
-**saw** the person do (behaviour), what you **think** it means (interpretation), and what you are
-**not sure** of (uncertainty).
-
-**Example of one row:** Saw: she stopped at "3 places left" and asked whether a child needs a place
-of its own. Think: "places" does not say that each person needs one. Not sure: whether other people
-would ask; we watched one person.
-
-</td></tr></table>
-
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | On the homepage, the participant immediately clicked the primary button "Find a study room". That link opened the detail page for "The Presentation Room" directly. Without looking at the "Study rooms" menu item or searching for other rooms, he selected an available hour on that page and booked "The Presentation Room". Afterwards, he stated that the booking process itself was clear, but he did not know other study rooms existed because the button sent him straight into "The Presentation Room". | The hero button "Find a study room" signals an overview or choice of rooms; routing visitors directly to one specific room hides the other rooms ("The Quiet Room" and "The Group Table") and prevents students from comparing room capacities and facilities. | We only observed one participant on a laptop; we are not sure whether students on a phone or students who check the top navigation menu first would also miss the room overview, or whether a user looking specifically for a whiteboard would navigate back to find other rooms. |
+| 1 | On the homepage, the participant immediately selected the primary button labelled "Find a study room". The button opened the detail page of The Presentation Room directly. The participant selected an available hour and completed the reservation without first comparing the other rooms. Afterwards, the participant explained that the reservation process was clear but that they were unaware of the other available study rooms. | The label "Find a study room" suggests that users will be able to explore different options. Sending users directly to one room limits their ability to compare capacities and facilities. The booking process itself was understandable, but the route towards selecting a suitable room could be improved. | We observed only one participant using a laptop. We do not know whether mobile users or students who use the main navigation first would experience the same issue. |
+
+### Main conclusion
+
+The participant successfully completed a reservation, which shows that the primary user task was achievable during the test.
+
+However, completing a reservation does not necessarily mean that the user selected the most suitable room.
+
+The main issue was that the homepage directed the participant immediately to one specific room. This prevented a meaningful comparison between the three available study rooms.
+
+We therefore identified the navigation from the homepage to the room overview as the most important improvement.
 
 ## What we changed, and the retest
 
-<table width="100%"><tr></tr><tr><td>
+- **Finding:** 1 – The homepage directed the user to a specific study room instead of the room overview.
 
-**Guidance.** For each finding, say whether you fixed it, and why. For each fix, say what you
-changed and name the pull request that made the change by its number, for example #21. That pull
-request changes the site's code and is merged after the test. Copy the four lines below for each
-further finding.
+- **Fixed or not fixed:** Fixed. We decided that students should be able to compare room capacities and available facilities before completing a reservation.
 
-In the second round, add a line that starts with **Retest:** and gives the date, who tried the same
-task again, and what happened.
+- **What we changed:** We changed the destination of the primary homepage button in `src/app/(site)/page.tsx`. Instead of opening the detail page of one specific room, the "Find a study room" button now opens the complete room overview at `/rooms`.
 
-**Example:** "Places" was unclear. Fixed in pull request #21: each event now says "3 seats left, one
-per person". Retest on 13 May 2026 with a second fellow learner: he reserved two seats for himself
-and a child without asking.
+- **Pull request:** #13.
 
-</td></tr></table>
+- **Retest:** Planned before the final hand-in. A second participant from outside the team will complete the same task after the final homepage and navigation have been implemented.
 
-- **Finding:** 1
-- **Fixed or not fixed:** Fixed, because students clicking "Find a study room" on the homepage should see all available rooms to compare capacities and facilities instead of being sent straight to a single room.
-- **What we changed:** In `src/app/(site)/page.tsx`, changed the hero button `ButtonLink` target from `href={clinic ? `/rooms/${clinic.slug}` : '/rooms'}` to `href="/rooms"` so it always opens the study rooms overview page.
-- **Pull request:** #13
-- **Retest:** planned before the final hand-in (scheduled in Chapter 18 with a second participant outside the team).
+The improvement allows students to start their reservation process by comparing the available rooms instead of being directed immediately towards one particular option.
+
+### Further development after the first test
+
+After the first round of testing, the team completed additional development of the informational task in chapter 13.
+
+The room overview now includes facility filtering. Students can select facilities such as Wi-Fi, power outlets, a whiteboard or a presentation screen to identify suitable study rooms.
+
+This functionality complements the improvement made in pull request #13. The room overview is no longer only a list of study rooms; it also allows students to narrow down the available options.
+
+The relationship between this improvement and the actual user experience will be assessed during the second round of testing.
+
+The completion of a feature or a technical check by a team member is not considered a substitute for observing a new participant.
+
+### Second round of user testing
+
+The second round will be carried out during chapter 18, after the remaining pages and external integrations have been completed.
+
+The participant will receive the same task as in the first round:
+
+"You and three friends are starting a group project. Use this website to book a free hour in a room where you can plan together."
+
+We will pay particular attention to whether the participant:
+
+- Understands where to start from the homepage.
+- Opens the room overview instead of being directed immediately to a specific room.
+- Recognises that multiple study rooms are available.
+- Compares the capacities and facilities of different rooms.
+- Selects a suitable room for four students.
+- Understands which time slots are available.
+- Successfully completes a reservation without assistance.
+
+The results will be compared with the observations from the first test.
+
+**Retest status:** Not run yet.
 
 ## The release check
 
-<table width="100%"><tr></tr><tr><td>
+The final release check will take place after the completion of the homepage, additional information pages, map integration and analytics.
 
-**Guidance.** Write the release check before the site goes live. The three lines below are enough.
-Do both of your user tasks on one device and browser, then with the keyboard only and at phone
-width. The decision is one of three: release, release with a named follow-up, or hold. In the first
-round, write "Not run yet" on each line.
+The purpose of this check is to verify that both user tasks work on the final production version of the website under normal usage conditions.
 
-**Example:** Device and browser: a laptop with Chrome and a phone with its own browser. Keyboard only
-and phone width: both tasks completed; the focus ring on the "Reserve my seat" button was hard to
-see, and we fixed it. Decision: release, with one follow-up: a test with a screen reader on a phone.
+- **Device and browser:** Not run yet.
+- **What we found with the keyboard only, and at phone width:** Not run yet.
+- **Our decision:** Not run yet.
 
-</td></tr></table>
+### Planned functional checks
 
-- **Device and browser:** Not run yet
-- **What we found with the keyboard only, and at phone width:** Not run yet
-- **Our decision:** Not run yet
+| Test | Expected result | Status |
+| --- | --- | --- |
+| Reserve an available study room | The reservation is saved and a confirmation appears | Final verification planned |
+| Submit an invalid e-mail address or leave the name empty | The form displays a clear validation message and no reservation is saved | Final verification planned |
+| Reserve a room for more students than its capacity | The reservation is refused | Final verification planned |
+| Reserve a room at its maximum capacity | A valid reservation is accepted | Final verification planned |
+| Reserve the same time slot twice | The second reservation is refused | Final verification planned |
+| Attempt to reserve a time slot in the past | The reservation is unavailable or refused | Final verification planned |
+| Select the Wi-Fi filter | All three study rooms are displayed | Final verification planned |
+| Select the Power outlets filter | The Quiet Room and The Group Table are displayed | Final verification planned |
+| Select the Whiteboard filter | The Group Table and The Presentation Room are displayed | Final verification planned |
+| Select the Presentation screen filter | Only The Presentation Room is displayed | Final verification planned |
+| Clear the selected facility filter | The complete overview of three study rooms returns | Final verification planned |
+| Select a facility without matching rooms | A clear no-results message appears | Final verification planned |
+| Navigate from a room to a facility and back to a room | The relationship is accessible from both directions | Final verification planned |
+| Open all navigation and footer links | All links lead to the intended pages | Final verification planned |
+| Complete both tasks at phone width | Both tasks remain usable without horizontal scrolling | Final verification planned |
+| Complete both tasks using only a keyboard | All necessary controls can be reached and operated | Final verification planned |
+| Open the contact map | The map and its alternative link work correctly | Planned after integration |
+| Check website analytics | The selected service records the expected website activity | Planned after integration |
+| Check future booking availability | Each room has sufficient available time slots after the submission date | Final verification planned |
+
+These checks will be performed on the final production website. Results will be recorded based on actual observations rather than expected behaviour.
 
 ## Not tested yet
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what remains untested, which conditions you did not test, and what could go wrong
-because of it. One or two rows are enough.
-
-**Example:** A screen reader on a phone: a user who relies on one may not hear that an event is full.
-
-</td></tr></table>
-
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Retest on the live site after pull request #13 | We have not yet watched a second external participant use the updated "Find a study room" button to confirm that they compare rooms on `/rooms` and choose an appropriate room intentionally. |
-| Mobile phone width (390 px / 320 px) and secondary facility-filter task with an external user | Mobile visitors might miss room details below the fold, and the facility filter (Chapter 13) is not built yet so students cannot filter rooms by a required facility. |
-| Screen reader navigation (e.g. VoiceOver on macOS/iOS) | Students relying on a screen reader could miss visual cues or status updates when selecting a time slot or submitting the booking form. |
+| Second external user test after pull request #13 | We have not yet confirmed through observation that a second participant compares rooms and selects a suitable room independently. |
+| Final homepage and navigation | Changes to the homepage or navigation could introduce new usability problems or broken links. |
+| Secondary facility-filter task with an external participant | Although the functionality has been implemented, we have not yet observed whether a participant understands the filters and uses them successfully. |
+| Complete user tasks at mobile widths of 320 px and 390 px on the final version | Mobile visitors could experience difficulties with navigation, room information, filter controls or the reservation form. |
+| Complete keyboard-only navigation on the final version | Some elements may be difficult to reach, operate or identify without a mouse. |
+| Screen reader navigation using software such as VoiceOver | Users relying on assistive technology could miss important availability information or form feedback. |
+| Final map integration, analytics and privacy information | Newly added services could introduce technical issues or require additional privacy information. |
+
+The final release decision will be made after the second round of user testing and the quality checks in chapter 18.
+
+Any important issue discovered during these checks will be investigated and, where necessary, corrected before the final hand-in.
