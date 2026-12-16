@@ -15,6 +15,7 @@ import { membersAreaOn } from '@/lib/membersArea'
 import { SLOT_GONE_MESSAGE } from '@/collections/Bookings'
 import { FULL_MESSAGE } from './capacity'
 import { allowRequest, BOOKING_LIMIT, isTrapFilled } from './guards'
+import { groupSizeError } from './room-group-size'
 
 // The fields a user fills in, as text. On any failure they go back to the form, so nothing is lost.
 // repairs: the ids of the repairs the user ticked (W6's repair choice); empty until W6.
@@ -97,6 +98,7 @@ const EMAIL_MESSAGE = 'Enter your e-mail address in the right form, like name@ex
 /** Checks the fields; returns a message for each field with a problem (none: all is well). */
 async function check(values: BookingValues, clinicSlug: string, { payload, now }: BookingContext) {
   const errors: Partial<Record<BookingField, string>> = {}
+  let roomCapacity: number | null | undefined
 
   // The time slot comes first, as it does in the form.
   const slotId = Number(values.timeSlot)
@@ -104,6 +106,7 @@ async function check(values: BookingValues, clinicSlug: string, { payload, now }
     errors.timeSlot = 'Choose a time.'
   } else {
     const clinic = (await payload.find({ collection: 'clinics', where: { slug: { equals: clinicSlug } }, depth: 0, limit: 1, joins: false })).docs[0]
+    roomCapacity = clinic?.capacity
     const slot = Number.isInteger(slotId) && slotId > 0
       ? await payload.findByID({ collection: 'timeSlots', id: slotId, depth: 0, joins: false, disableErrors: true })
       : null
@@ -124,13 +127,8 @@ async function check(values: BookingValues, clinicSlug: string, { payload, now }
   }
 
   if (values.note.length > 500) errors.note = 'The note can be at most 500 characters long.'
-  if (values.groupSize) {
-    const size = Number(values.groupSize)
-    if (!Number.isInteger(size) || size < 1 || size > 40) {
-      errors.groupSize =
-        'Enter a whole number from 1 to 40, or leave this field empty.'
-    }
-  }
+  const groupError = groupSizeError(values.groupSize, roomCapacity)
+  if (groupError) errors.groupSize = groupError
 
   return errors
 }
