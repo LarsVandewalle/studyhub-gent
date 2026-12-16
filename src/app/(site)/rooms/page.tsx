@@ -20,7 +20,7 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
   const rooms = (await payload.find({
     collection: 'clinics',
     where: selected ? { equipment: { in: [selected.id] } } : {},
-    sort: 'name', depth: 1, limit: 100, joins: false,
+    sort: 'capacity', depth: 1, limit: 100, joins: false,
   })).docs
 
   return (
