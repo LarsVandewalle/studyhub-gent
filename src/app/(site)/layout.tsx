@@ -8,7 +8,7 @@ import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { SITE_TITLE } from '@/content/campus-cycle'
 import './globals.css'
-
+import './studyhub.css'
 // Hanken Grotesk, free to share (SIL Open Font Licence). next/font downloads it once, while the site is
 // built, and serves it from this site itself: no request to Google from the user's browser.
 const hanken = Hanken_Grotesk({

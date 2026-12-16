@@ -40,26 +40,26 @@
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-ink: #183d30;
+  --color-ink-soft: #43564c;
+  --color-canvas: #f9f8f4;
+  --color-line: #d6dfd5;
+  --color-link: #245b45;
+  --color-focus: #235e92;
+  --color-blue-tint: #e7eee6;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint: #9dc6a5;
+  --color-mint-tint: #d1e4d1;
+  --color-mint-wash: #e7eee6;
+  --color-purple: #8db598;
+  --color-purple-tint: #d1e4d1;
+  --color-purple-wash: #e7eee6;
+  --color-coral: #cc665d;
+  --color-coral-tint: #f2c5bd;
+  --color-coral-wash: #fff0ed;
+  --color-yellow: #d6ac57;
+  --color-yellow-tint: #efe2c4;
+  --color-yellow-wash: #f7f0e2;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
   --color-brand: var(--color-mint);
@@ -107,8 +107,8 @@
   --radius-control: 0.625rem;
   --radius-frame: 0.875rem;
   --radius-panel: 1.5rem;
-  --frame-width: 2px;
-  --offset-size: 6px;
+  --frame-width: 1px;
+  --offset-size: 0px;
 
   /* Focus */
   --focus-width: 3px;
