@@ -49,16 +49,16 @@ describe('the signed confirmation link', () => {
 describe("a slot's time and places, as users read them", () => {
   it('shows Brussels time on both sides of the change to winter time (25 October 2026)', () => {
     // Summer time: Brussels is 2 hours ahead of UTC.
-    expect(formatSlotTime('2026-10-10T13:00:00Z')).toBe('Saturday 10 October, 15:00')
-    expect(formatSlotTime('2026-10-24T13:30:00Z')).toBe('Saturday 24 October, 15:30')
+    expect(formatSlotTime('2026-10-10T13:00:00Z')).toBe('Saturday 10 October, 15:00–16:00')
+    expect(formatSlotTime('2026-10-24T13:30:00Z')).toBe('Saturday 24 October, 15:30–16:30')
     // Winter time from 25 October: 1 hour ahead, so 15:00 in Brussels is 14:00 UTC.
-    expect(formatSlotTime('2026-10-31T14:00:00Z')).toBe('Saturday 31 October, 15:00')
-    expect(formatSlotTime(new Date('2026-10-31T15:30:00Z'))).toBe('Saturday 31 October, 16:30')
+    expect(formatSlotTime('2026-10-31T14:00:00Z')).toBe('Saturday 31 October, 15:00–16:00')
+    expect(formatSlotTime(new Date('2026-10-31T15:30:00Z'))).toBe('Saturday 31 October, 16:30–17:30')
   })
 
   it('says how many places are left in words, and "Full" for none', () => {
     expect(placesLabel(2)).toBe('2 places left')
-    expect(placesLabel(1)).toBe('1 place left')
+    expect(placesLabel(1)).toBe('Free')
     expect(placesLabel(0)).toBe('Full')
     expect(placesLabel(-1)).toBe('Full')
   })

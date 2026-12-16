@@ -311,7 +311,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many separate bookings this time slot accepts. A group books the whole room, so use 1.
    */
   places: number;
   label?: string | null;
@@ -330,7 +330,7 @@ export interface TimeSlot {
 export interface Booking {
   id: number;
   /**
-   * The clinic time slot this booking is for.
+   * The study room time slot this booking is for.
    */
   timeSlot: number | TimeSlot;
   name: string;
@@ -698,7 +698,7 @@ export interface SiteFact {
    */
   pricingRule: string;
   /**
-   * Where the clinic is. Shown on the Contact page and on the clinic page.
+   * Where the study rooms are. Shown on the Contact page and on each room page.
    */
   place: string;
   /**
