@@ -1,139 +1,52 @@
+
 # Decision: an integration
-
-Whether the site connects to another service, and to which. Its reader comes later, with one
-question: can I change this, and what happens if I do?
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
 
 ## The question
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write in one sentence what had to be decided. Add the need of your users behind it,
-or the requirement it serves, and what forces a choice now.
-
-**Example:** Do we show a map of the way to the library, and from which service? Users who reserve
-a seat need to find the building (requirement R4).
-
-</td></tr></table>
-
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Which external service should StudyHub Gent integrate to improve the student experience?
+- **The need or requirement behind it:** Students should understand the geographical context of StudyHub Gent. The integration also fulfils requirement R11. Because StudyHub Gent is a fictional study centre, the website must not suggest that it has a real physical location.
 
 ## Options considered
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write at least two options, one row each: what the option would give, and what it
-would cost. No integration at all is an option too: it is the first row here. Choose your
-integration from the course's suggested list (Integration Patterns: APIs and Webhooks, Your
-integration project's candidates):
-- a chat window (tawk.to);
-- an e-mail service for confirmations (Resend);
-- a booking calendar (Cal.com);
-- a newsletter sign-up;
-- a map (OpenStreetMap).
-
-None of these has been tried with this starter, so check the one you choose yourself. The brief rules
-out payments, so the list has no payment provider. Add a row for each further option.
-
-**Example:** No integration: the address as text on the "Visit us" page. It costs nothing and sends
-no data to anyone, but a user must look up the way in another app.
-
-</td></tr></table>
-
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration | A text description of Ghent without an interactive map. | No additional service costs or external map requests, but less geographical context. |
+| OpenStreetMap | An interactive map of central Ghent embedded on the contact page. | No direct service fee or API key for this implementation. Development and maintenance time are required. The service has usage restrictions and no guaranteed availability. |
+| Resend | Confirmation emails following a successful study room reservation. | The free plan includes up to 3,000 emails per month, limited to 100 per day. A verified domain, an API key and additional development are required. |
 
 ## The decision
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write the option you chose as one sentence. Once it is installed, add what you
-installed, where its settings are, and how you checked that it does what you expected: the grading
-list asks for it. Until then, write "Not installed yet" on those lines. In a team, name who took part
-in the decision. Working alone, delete that line.
-
-**Example:** We chose a map from OpenStreetMap on the "Visit us" page. Its code is in the page's
-file, with the library's place in it. We opened the page on the live site, on a phone and on a
-laptop: the map shows the marker on the library.
-
-</td></tr></table>
-
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** OpenStreetMap as an interactive map on the contact page.
+- **What we installed, and where its settings are:** We implemented the GhentMap component in `src/components/site/GhentMap.tsx` and integrated it into `src/app/(site)/contact/page.tsx`. The geographical area is configured through the iframe URL. The component includes a descriptive iframe title, source attribution and a direct link to OpenStreetMap.
+- **How we checked that it does what we expected:** We tested the map locally on desktop and in a mobile viewport of 390 pixels. The map displayed central Ghent without a misleading location marker. We also verified the Vercel preview and the external OpenStreetMap link before merging. TypeScript, ESLint, all 21 automated tests and all eight GitHub checks passed. Final production verification is part of the release check.
+- **Who took part in the decision:** The integration choice was documented in the shared Team 5 project guide. Stan Tack implemented and tested the integration.
 
 ## Why
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Give each reason with its evidence: what you checked before you decided. Then say what
-that evidence cannot tell you. Two or three reasons are enough.
-
-**Example:** The map needs no account and no key: we read OpenStreetMap's page on embedding a map.
-The events coordinator told us that people phone the library to ask the way. Her answer cannot tell
-us how many users would look at a map.
-
-</td></tr></table>
-
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** OpenStreetMap provides an embeddable interactive map without requiring an API key for our implementation. It gives students geographical context without suggesting an actual StudyHub Gent location. Compared with an email integration, it requires less additional configuration and does not require the transfer of reservation details to an email provider. The official integration documentation and pricing information support this assessment.
+- **What this evidence cannot tell us:** Our technical tests do not establish how many students will use the map or whether it improves their satisfaction. The availability of the external map service cannot be guaranteed.
 
 ## Consequences
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write what you accepted with the choice, both the good and the bad. One line for each
-point below is enough.
-
-**Example:** OpenStreetMap receives each user's internet address when the map loads, and our
-privacy page says so. When the service is down, the page still shows the address as text.
-
-</td></tr></table>
-
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** No additional account or API key is required. There is no direct service fee for the current implementation. Time is required for implementation, testing and maintenance.
+- **Who maintains it:** The StudyHub Gent development team maintains the map component through the shared GitHub repository.
+- **What we give up:** We accept dependence on an external map service and limited control over its availability and appearance.
+- **How we could leave the service later:** We can remove the GhentMap component from the contact page and replace it with a text description or another map integration. This does not require changes to the reservation database.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** OpenStreetMap receives the visitor's IP address and technical request information when the embedded map loads. The map integration does not explicitly send reservation details. Whether non-essential cookies or trackers are used must be verified before concluding that no consent mechanism is required. If such trackers are present, prior consent is required.
+- **What happens to our site when the service is down:** The contact information remains available and the reservation functionality is unaffected. The map may fail to load. A direct link is also provided, although it depends on OpenStreetMap's availability.
 
 ## Facts read on
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List each provider's page you read, with its link and the date you read it. Plans and
-limits change, so the date tells the next reader how old the facts are. Add a row for each page.
-
-**Example:** OpenStreetMap's page on embedding a map, with its link, read on 20 April 2026.
-
-</td></tr></table>
-
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| OpenStreetMap embedding documentation | https://wiki.openstreetmap.org/wiki/Export | 17 December 2026 |
+| OpenStreetMap Tile Usage Policy | https://operations.osmfoundation.org/policies/tiles/ | 17 December 2026 |
+| OpenStreetMap Privacy Policy | https://osmfoundation.org/wiki/Privacy_Policy | 17 December 2026 |
+| OpenStreetMap Services and Tile Users Privacy FAQ | https://osmfoundation.org/wiki/Services_and_tile_users_privacy_FAQ | 17 December 2026 |
+| Resend pricing | https://resend.com/pricing | 17 December 2026 |
+| Resend Next.js documentation | https://resend.com/docs/send-with-nextjs | 17 December 2026 |
+| Belgian Data Protection Authority: cookies | https://www.gegevensbeschermingsautoriteit.be/cookies-en-andere-traceringsmiddelen | 17 December 2026 |
 
 ## Review when
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name the event that should make someone look at this decision again. One line is
-enough.
-
-**Example:** We review it when the library moves, or when the map stops loading on the live site.
-
-</td></tr></table>
-
-TODO: when to review it.
+We will review this decision if the map stops loading, OpenStreetMap changes its usage or privacy policies, website traffic increases significantly or StudyHub Gent needs to display a real physical location.
