@@ -4,7 +4,7 @@
 **Team:** 5  
 **Team code:** T05-P266  
 **Project owner:** Lars  
-**Last updated:** 16 December 2026
+**Last updated:** 17 December 2026
 
 ## Members, roles and pairs
 
@@ -31,8 +31,8 @@ Our current distribution of work is as follows:
 | Lars | 1–8 and 19 | Project setup, repository management, coordination, documentation review and course submissions | Initial development completed; ongoing coordination |
 | Matties | 9–10 | Content model, database collections, equipment relationships and booking functionality | Completed |
 | Casper | 11–13 | Visual identity, accessibility, room filtering and documentation | Chapters 11–12 completed; chapter 13 in progress |
-| Daan | 14 and 18 | Additional pages, homepage, navigation and final quality checks | Planned |
-| Stan | 15–17 | Map integration, analytics and remaining documentation | Planned |
+| Daan | 14 and 18 | Additional pages, homepage, navigation and final quality checks | Homepage and navigation implemented; final quality checks pending |
+| Stan | 15–17 | Map integration, analytics and remaining documentation | Chapters 15 and 16 completed; chapter 17 in progress |
 
 ### Lars
 
