@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { PlainPage } from '@/components/site/PlainPage'
+import { GhentMap } from '@/components/site/GhentMap'
 import { findPage, pageMetadata } from '@/lib/pages'
 import config from '@/payload.config'
 
@@ -38,6 +39,7 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+      <GhentMap />
     </PlainPage>
   )
 }
