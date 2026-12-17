@@ -16,9 +16,10 @@
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
 | GitHub | Website code, documentation and development history | LarsVandewalle |
-| Vercel | Production website, deployments, environment settings and Web Analytics | Creating Value with Websites Group 5, managed by Lars |
-| Neon | Production and preview databases | Connected through the Vercel project and managed by Lars; exact account ownership must be confirmed |
-| Vercel Blob | Website images and media storage | Managed through the Vercel team by Lars; exact store ownership must be confirmed |
+| Vercel | Production website, deployments, environment settings and Web Analytics | Lars Vandewalle, owner of the Vercel project |
+| Neon | Production and preview databases | Lars Vandewalle, through his original setup account |
+| Vercel Blob | Website images and media storage | Lars Vandewalle, through his original setup account |
+
 
 | Responsibility | Owner (a role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
@@ -26,7 +27,7 @@
 | Access | Project owner | Lars and authorised administrators | Existing team access confirmed; removal and creation of a new production editor not yet tested |
 | Updates | Releases and repository | Lars and authorised GitHub collaborators | 17 December 2026: code changes, automated checks and deployments verified |
 | Monitoring | Releases and repository, supported by the integrations role | Lars has Vercel dashboard access; team members can test the public website | 17 December 2026: production analytics and a successful reservation verified |
-| Backup and restore | Project owner | Lars manages the database services | No production backup and restore test recorded |
+| Backup and restore | Project owner | Lars Vandewalle | Never: no manual production database backup has been made and no restore has been tested, according to the project owner |
 | Ownership | Project owner | Lars manages the repository and hosting services | Current repository and production website verified on 17 December 2026; ownership transfer not tested |
 
 - **Who edits which content in `/admin`:** Authorised team members maintain the website pages, study room descriptions, facilities, opening hours and future time slots. Booking records are accessed for testing and administration purposes. Only fictional reservation data should be used.
