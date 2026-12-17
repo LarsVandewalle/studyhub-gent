@@ -3,7 +3,7 @@
 **Written by:** Lars  
 **Project:** StudyHub Ghent  
 **Team:** 5 – T05-P266  
-**Last updated:** 16 December 2026
+**Last updated:** 17 December 2026
 
 ## What the site is for
 
@@ -28,6 +28,10 @@ The website is written in English so that both Dutch-speaking and international 
 | --- | --- | --- |
 | [Ghent University – Study and group work spaces](https://www.ugent.be/student/en/study-facilities/study-and-work-spaces.htm) | 15 December 2026 | Availability and opening hours should be easy to find before making a reservation. |
 | [KU Leuven Libraries – KURT](https://bib.kuleuven.be/english/facilities/reservations) | 15 December 2026 | Different types of study spaces and their facilities should be clearly distinguished. |
+Our shared project guide also identifies [The Master Labs](https://themasterlabs.com) and [Splynter](https://splynter.be) as design and quality references.
+From The Master Labs, we learned the importance of a clear opening message, consistent content structures and information that is easy to scan.
+From Splynter, we learned to focus on the visitor's needs and provide a clear next action throughout the website.
+These principles informed our homepage structure, room cards, navigation and booking buttons. We developed our own visual identity and did not copy the reference websites.
 
 
 | What we do not know yet | How and when we will find out |
