@@ -1,68 +1,82 @@
 'use client'
 
-// What this is: the main menu, one list of links. The link of the page you are on gets a navy frame
-// with a solid offset and aria-current, so both sighted users and screen readers know where they are.
-// On a phone the links wrap onto a second row instead of hiding behind a menu button: a few short links
-// fit, and links you can see need no extra tap.
-//
-// What to change for your own site: the LINKS list (the text and where each link goes).
-// With the optional members' area on (src/lib/membersArea.ts), Header.tsx passes `account`, and the menu
-// gets one more link: "My bookings" for a member who is logged in, "Log in" for everyone else. While the
-// area is off the menu is exactly the links below.
-// 'use client' because it asks for the address that is open (usePathname). The server still sends the
-// finished menu as HTML, so it also works without JavaScript.
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { cn } from '@/lib/utils'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/rooms', label: 'Study rooms' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
   { href: '/how-it-works', label: 'How it works' },
   { href: '/opening-hours', label: 'Opening hours' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ]
 
-const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
-const LOGIN_LINK = { href: '/account/login', label: 'Log in' }
-
-// "page": this exact page is open. "true": a page inside this part of the site is open, for example
-// one clinic's page under Repair clinic.
-function currentFor(href: string, pathname: string): 'page' | 'true' | undefined {
-  if (pathname === href) return 'page'
-  if (href === '/') return undefined
-  if (pathname.startsWith(`${href}/`)) return 'true'
-  return undefined
-}
-
+// Keeps the props (account, loggedIn) that Header.tsx passes in.
 export function MainNav({ account = false, loggedIn = false }: { account?: boolean; loggedIn?: boolean }) {
   const pathname = usePathname() ?? ''
-  const links = account ? [...LINKS, loggedIn ? ACCOUNT_LINK : LOGIN_LINK] : LINKS
+  const [open, setOpen] = useState(false)
+
+  // Without JavaScript the whole menu stays visible; the button only appears once the page has loaded.
+  // useSyncExternalStore gives false on the server and true in the browser, without an effect.
+  const ready = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
+
+  // Close the menu when the visitor goes to another page. Updating state while rendering,
+  // guarded by a comparison, is the pattern React recommends instead of an effect.
+  const [previousPath, setPreviousPath] = useState(pathname)
+  if (pathname !== previousPath) {
+    setPreviousPath(pathname)
+    setOpen(false)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [open])
+
+  const links = account
+    ? [...LINKS, loggedIn ? { href: '/account', label: 'My bookings' } : { href: '/account/login', label: 'Log in' }]
+    : LINKS
+
   return (
-    <nav aria-label="Main">
-      <ul className="flex flex-wrap gap-x-1 gap-y-2">
+    <nav aria-label="Main navigation" className="sh-nav" data-ready={ready} data-open={open}>
+      <button
+        type="button"
+        className="sh-nav-toggle"
+        aria-expanded={open}
+        aria-controls="sh-nav-list"
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span className="sh-nav-toggle-bars" aria-hidden="true" />
+        {open ? 'Close menu' : 'Menu'}
+      </button>
+      <ul id="sh-nav-list">
         {links.map(({ href, label }) => {
-          const current = currentFor(href, pathname)
+          const exact = pathname === href
+          const section =
+            href !== '/' && (pathname.startsWith(`${href}/`) || (href === '/rooms' && pathname.startsWith('/equipment/')))
           return (
             <li key={href}>
-              <Link
-                href={href}
-                aria-current={current}
-                className={cn(
-                  // The focus ring sits further out than elsewhere, so it clears the open page's offset frame.
-                  'flex min-h-11 items-center rounded-control px-3 font-semibold text-ink no-underline focus-visible:outline-offset-6',
-                  current
-                    ? 'framed rounded-control font-bold [--offset-size:4px]'
-                    : 'border-2 border-transparent hover:bg-blue-tint',
-                )}
-              >
+              <Link href={href} aria-current={exact ? 'page' : section ? 'true' : undefined}>
                 {label}
               </Link>
             </li>
           )
         })}
       </ul>
+      {/* Fixed action button, always visible (like the booking button on splynter.be) */}
+      <Link href="/rooms" className="sh-nav-cta">
+        Book a room
+      </Link>
     </nav>
   )
 }
