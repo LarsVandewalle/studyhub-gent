@@ -4,7 +4,7 @@
 **Updated by:** Lars  
 **Project:** StudyHub Ghent  
 **Team:** 5 – T05-P266  
-**Last updated:** 16 December 2026
+**Last updated:** 17 December 2026
 
 This document explains the main design choices behind StudyHub Ghent and how they support the needs of our users.
 
@@ -75,11 +75,17 @@ The website is designed to work on both mobile and desktop devices. These layout
 | Room detail (`/rooms/[slug]`) | Room information, capacity, facilities, time slots and the booking form follow a clear vertical order | More horizontal space improves the readability of room information and the presentation of available time slots |
 | Facility detail (`/equipment/[slug]`) | Facility information and related rooms can be read in a single vertical flow | The wider layout allows users to compare the rooms offering the selected facility |
 | About (`/about`) | A single reading column presents the information in a clear order | A centred content container keeps paragraphs at a comfortable reading width |
-| Contact (`/contact`) | Contact information is presented vertically; the planned map must fit within the screen width | The planned map integration will complement the contact information without suggesting a real location |
+| Contact (`/contact`) | Contact information and the interactive map are arranged vertically. The map fits within the 390 px viewport. | The map and its explanatory text appear next to each other without suggesting a real physical location. |
 | How it works (`/how-it-works`) | Planned: short reservation steps arranged vertically | Planned: clear instructions with sufficient spacing and links to the room overview |
 | Opening hours (`/opening-hours`) | Planned: opening hours displayed in a compact, readable format | Planned: a structured presentation of available days and opening hours |
 
-The final homepage and navigation are part of chapter 14. They will be checked again at different screen widths during the final quality review.
+
+The final homepage and navigation have been implemented. On smaller screens, the navigation uses an expandable "Menu" button. On larger screens, the main navigation provides direct access to the website's pages and the "Book a room" action.
+
+The homepage provides a clear main action, facility filters and study situation cards. These elements help students find a suitable room without unnecessary navigation.
+
+On 17 December 2026, the map integration was tested on desktop and at 390 px. A complete reservation was also successfully performed at 390 px. The final keyboard and accessibility review remains part of chapter 18.
+
 
 ## The principles we applied
 
@@ -133,6 +139,10 @@ The facility filter is located on the study room overview (`/rooms`). It is part
 
 When no room matches the selected facility, the website explains that there are no matching results and offers a way to return to the complete overview.
 
+### Verification of booking feedback
+
+On 17 December 2026, a test reservation was completed on the live website using a mobile viewport of 390 px. The "Booking saved" confirmation clearly displayed the selected study room, date, time and fictional location.
+
 ## What makes it our own
 
 - **What differs from the starter:** We replaced the bicycle repair concept with a study room reservation service specifically aimed at students. We developed a separate content model containing study rooms, their capacities, facilities and reservations.
@@ -143,7 +153,7 @@ The room overview is organised around the information students need before makin
 
 Our public content uses consistent English terminology and reflects the specific purpose of StudyHub Ghent.
 
-The final homepage, additional information pages and navigation will further distinguish the website from the original starter.
+The final homepage, additional information pages, navigation and OpenStreetMap integration further distinguish the website from the original starter.
 
 - **What we kept from the starter, and why it fits our users:** We retained the Hanken Grotesk typeface, accessible keyboard focus indicators, the skip-to-content link and the existing structure of the reservation form.
 
