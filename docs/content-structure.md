@@ -3,7 +3,7 @@
 **Written by:** Lars, based on the content model developed by Matties and the informational task developed by Casper.  
 **Project:** StudyHub Ghent  
 **Team:** 5 – T05-P266  
-**Last updated:** 16 December 2026
+**Last updated:** 17 December 2026
 
 This document describes the content, database structure, navigation and user tasks of StudyHub Ghent. Its purpose is to keep the website consistent as different team members work on individual parts of the project.
 
@@ -22,12 +22,12 @@ This document describes the content, database structure, navigation and user tas
 | Facility filtering | Which rooms contain the facilities I need? | Equipment collection and room-equipment relationship | The informational task | Study rooms | written |
 | Empty filter results | What can I do if no room matches my selected facility? | Filtering functionality and no-results message | The informational task | Study rooms | written |
 | Homepage introduction | What is StudyHub Ghent and how can it help me? | Project brief and CMS content | Releases and repository | Home | written |
-| Final homepage and room recommendations | Which room is best suited to my situation? | Project brief, room descriptions and facility records | Design and accessibility | Home | to write |
-| Opening hours | On which days and at what times can I reserve a room? | Planned opening hours and configured time slots | Content model and data | Opening hours | to write |
-| Reservation instructions | How does the reservation process work? | The primary user task and booking form | The transactional task | How it works | to write |
+| Final homepage and room recommendations | Which room is best suited to my situation? | Project brief, room descriptions and facility records | Design and accessibility | Home | written |
+| Opening hours | On which days and at what times can I reserve a room? | Planned opening hours and configured time slots | Content model and data | Opening hours | written |
+| Reservation instructions | How does the reservation process work? | The primary user task and booking form | The transactional task | How it works | written |
 | Information about the organisation | Who runs StudyHub Ghent and is it a real service? | Project brief and team agreement | Releases and repository | About | written |
 | Contact information | How can I contact the organisation? | Site facts and Contact page in the CMS | Releases and repository | Contact | written |
-| Geographical context | Where is StudyHub Ghent based? | Planned OpenStreetMap integration | Integrations and documentation | Contact | to write |
+| Geographical context | Where is StudyHub Ghent based? | OpenStreetMap integration | Integrations and documentation | Contact | checked |
 | Privacy information | What information is collected and how is it used? | Booking fields, course restrictions and selected external services | Releases and repository | Privacy, Room detail | written |
 
 The room descriptions and practical information are based on our fictional study centre. We do not present StudyHub Ghent as a real Ghent University service.
@@ -127,14 +127,14 @@ A detail page represents a page type that can display different room or equipmen
 
 | Page | Address | Its job | Leads to | Status |
 | --- | --- | --- | --- | --- |
-| Home | `/` | Introduces StudyHub Ghent and helps users start their search or reservation | Study rooms, How it works, Opening hours, About, Contact | Existing; final version planned |
+| Home | `/` | Introduces StudyHub Ghent and helps users start their search or reservation | Study rooms, How it works, Opening hours, About, Contact | Implemented |
 | Study rooms | `/rooms` | Shows the study rooms, their capacities and facilities, and allows students to filter rooms according to their needs | Room detail, facility filters | Implemented |
 | Room detail | `/rooms/[slug]` | Explains a specific room, its capacity, facilities and available time slots | Facility detail, reservation confirmation | Implemented |
 | Facility detail | `/equipment/[slug]` | Explains a specific facility and shows which rooms offer it | Room detail, filtered room overview | Implemented |
-| How it works | `/how-it-works` | Explains the reservation process in clear steps | Study rooms, Room detail | Planned |
-| Opening hours | `/opening-hours` | Explains when the study rooms are available | Study rooms | Planned |
+| How it works | `/how-it-works` | Explains the reservation process in clear steps | Study rooms, Room detail | Implemented |
+| Opening hours | `/opening-hours` | Explains when the study rooms are available | Study rooms | Implemented |
 | About | `/about` | Introduces the organisation, its purpose and the team behind the project | Home, Contact | Implemented |
-| Contact | `/contact` | Provides fictional contact information and geographical context | About, external map link | Existing; map integration planned |
+| Contact | `/contact` | Provides fictional contact information and geographical context | About, external map link | Implemented |
 
 The following pages do not count towards the eight required pages:
 
@@ -148,7 +148,7 @@ The confirmation page provides feedback after a successful booking. The privacy 
 
 ## Navigation labels
 
-- **The words in our main menu:** The final planned navigation consists of Home, Study rooms, How it works, Opening hours, About and Contact, in that order. The main booking action is labelled "Book a room".
+- **The words in our main menu:** The main navigation consists of Home, Study rooms, How it works, Opening hours, About and Contact, in that order. The main booking action is labelled "Book a room".
 
 - **Why users will understand these words:** We chose short, familiar terms that describe what users can expect from each page. "Study rooms" directly explains what the website offers. "How it works" provides practical instructions without technical language. "Opening hours" helps students find out when they can use the service.
 
@@ -156,7 +156,7 @@ The main booking action gives users a direct route to the study rooms. Keeping t
 
 The privacy page is accessible through the footer rather than the main navigation because it supports both user tasks without being a primary task itself.
 
-On smaller screens, the planned final version uses an expandable menu to keep the navigation practical and readable.
+On smaller screens, the website uses an expandable menu to keep the navigation practical and readable.
 
 ## Each user task, step by step
 
@@ -232,12 +232,16 @@ The informational task was completed during chapter 13 of our project guide.
 
 The filter results depend on the equipment relationships stored in the CMS. Changes to these relationships should automatically be reflected in the room overview.
 
+
 ### Additional entry points from the final homepage
 
-The final homepage will provide additional ways to start both user tasks:
+The homepage provides three ways to start the informational task or proceed towards a reservation:
 
-- The "Find a study room" action will lead directly to the room overview.
-- The "What do you need?" section will allow students to select a facility and open the corresponding filtered room overview.
-- The study situation cards will guide students towards rooms suited to their activity.
+1. Select "Find a study room" to open the complete room overview at `/rooms`.
+2. Select a required facility, such as Whiteboard, in the homepage facilities section to open `/rooms?equipment=whiteboard`. The Group Table and The Presentation Room are the expected results.
+3. Select a study situation, such as preparing a presentation, to open the corresponding filtered room overview. For presentations, `/rooms?equipment=presentation-screen` displays The Presentation Room.
 
-These entry points will be checked once the final homepage and navigation have been implemented.
+These routes help students find suitable study rooms according to their activity and equipment needs.
+
+The presentation route was verified on the live website on 17 December 2026.
+
