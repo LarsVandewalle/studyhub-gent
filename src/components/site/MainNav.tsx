@@ -20,6 +20,8 @@ const LINKS = [
   { href: '/rooms', label: 'Study rooms' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/opening-hours', label: 'Opening hours' },
 ]
 
 const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
