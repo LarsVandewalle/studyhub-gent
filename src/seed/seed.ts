@@ -53,8 +53,8 @@ const IMAGES = [
   },
   // The clinic page's picture: the clinic itself is not in the seed, but its photo is ready for it.
   {
-    filename: 'clinic-tools.jpg',
-    alt: 'Bicycle repair tools laid out on a table: an adjustable spanner, two tyre levers, Allen keys, sockets, a screwdriver and a patch kit',
+    filename: 'study-room.png',
+    alt: 'Illustration of a study room with a table, three chairs, a laptop, a whiteboard and a window.',
   },
 ] as const
 

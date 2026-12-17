@@ -1,36 +1,36 @@
-// What this is: the bottom of every page, including the site description,
-// navigation links and a notice explaining that this is a fictional project.
 import Link from 'next/link'
 import { SITE_NAME } from '@/content/campus-cycle'
 
-const LINKS = [
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/how-it-works', label: 'How it works' },
-  { href: '/opening-hours', label: 'Opening hours' },
-]
-
 export function Footer() {
   return (
-    <footer className="mt-section bg-blue-tint">
-      <div className="mx-auto grid max-w-page gap-block px-gutter py-12 sm:grid-cols-[2fr_1fr]">
-        <div className="grid content-start gap-2">
-          <p className="font-heading text-xl font-black">{SITE_NAME}</p>
-          <p className="max-w-[32ch] text-ink-soft">Find and book a study room in Ghent for free.</p>
-        </div>
-        <nav aria-label="Footer" className="grid content-start gap-2">
-          <h2 className="text-sm font-bold tracking-[0.08em] uppercase">More</h2>
-          <ul className="grid gap-1">
-            {LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href}>{label}</Link>
-              </li>
-            ))}
+    <footer className="sh-footer">
+      <div className="sh-footer-inner">
+        <section aria-labelledby="footer-name" className="sh-footer-brand">
+          <h2 id="footer-name">{SITE_NAME}</h2>
+          <p>A quiet place for your next study session. A made-up project for Creating Value with Websites at Ghent University.</p>
+          <Link href="/rooms" className="sh-button sh-button-light">
+            See the study rooms <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+        <nav aria-labelledby="footer-discover">
+          <h2 id="footer-discover">Study</h2>
+          <ul>
+            <li><Link href="/rooms">Study rooms</Link></li>
+            <li><Link href="/how-it-works">How it works</Link></li>
+            <li><Link href="/opening-hours">Opening hours</Link></li>
           </ul>
         </nav>
-        <p className="border-t border-line pt-6 text-sm text-ink-soft sm:col-span-2">
-          {SITE_NAME} is a fictional example site for the course Building better websites. Team code: T05-P266.
+        <nav aria-labelledby="footer-info">
+          <h2 id="footer-info">Information</h2>
+          <ul>
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/privacy">Privacy</Link></li>
+          </ul>
+        </nav>
+        {/* Laat "Team code: T05-P266." letterlijk staan: de cursuscheck zoekt ernaar. */}
+        <p className="sh-footer-bottom">
+          Student project · No real bookings, please use made-up details only. Team code: T05-P266.
         </p>
       </div>
     </footer>
