@@ -4,7 +4,7 @@
 **Updated by:** Lars  
 **Project:** StudyHub Ghent  
 **Team:** 5 – T05-P266  
-**Last updated:** 16 December 2026
+**Last updated:** 17 December 2026
 
 This document describes what we learned from observing a user completing the primary task on StudyHub Ghent. It also records the improvements made after the first test and outlines the remaining checks before the final hand-in.
 
@@ -102,7 +102,7 @@ The purpose of this check is to verify that both user tasks work on the final pr
 
 | Test | Expected result | Status |
 | --- | --- | --- |
-| Reserve an available study room | The reservation is saved and a confirmation appears | Final verification planned |
+| Reserve an available study room | The reservation is saved and a confirmation appears | Passed - 17 December 2026: booking confirmation displayed at 390 px |
 | Submit an invalid e-mail address or leave the name empty | The form displays a clear validation message and no reservation is saved | Final verification planned |
 | Reserve a room for more students than its capacity | The reservation is refused | Final verification planned |
 | Reserve a room at its maximum capacity | A valid reservation is accepted | Final verification planned |
@@ -111,18 +111,45 @@ The purpose of this check is to verify that both user tasks work on the final pr
 | Select the Wi-Fi filter | All three study rooms are displayed | Final verification planned |
 | Select the Power outlets filter | The Quiet Room and The Group Table are displayed | Final verification planned |
 | Select the Whiteboard filter | The Group Table and The Presentation Room are displayed | Final verification planned |
-| Select the Presentation screen filter | Only The Presentation Room is displayed | Final verification planned |
+| Select the Presentation screen filter | Only The Presentation Room is displayed | Passed - 17 December 2026: presentation route from homepage displays The Presentation Room |
 | Clear the selected facility filter | The complete overview of three study rooms returns | Final verification planned |
 | Select a facility without matching rooms | A clear no-results message appears | Final verification planned |
 | Navigate from a room to a facility and back to a room | The relationship is accessible from both directions | Final verification planned |
 | Open all navigation and footer links | All links lead to the intended pages | Final verification planned |
 | Complete both tasks at phone width | Both tasks remain usable without horizontal scrolling | Final verification planned |
 | Complete both tasks using only a keyboard | All necessary controls can be reached and operated | Final verification planned |
-| Open the contact map | The map and its alternative link work correctly | Planned after integration |
-| Check website analytics | The selected service records the expected website activity | Planned after integration |
+| Open the contact map | The map and its alternative link work correctly | Passed - 17 December 2026: map and external link verified on desktop and at 390 px |
+| Check website analytics | The selected service records the expected website activity | Passed - 17 December 2026: page views and booking confirmation recorded |
 | Check future booking availability | Each room has sufficient available time slots after the submission date | Final verification planned |
 
 These checks will be performed on the final production website. Results will be recorded based on actual observations rather than expected behaviour.
+
+### Additional functional and integration tests
+
+**Tester:** Stan Tack
+
+**Date:** 17 December 2026
+
+**Device and browser:** Windows laptop, Google Chrome and Chrome DevTools responsive mode at 390 px. Network throttling was disabled; the connection type was not recorded.
+
+**Environment:** Local development website, Vercel previews and production website at https://studyhub-gent.vercel.app.
+
+| Test | Observation | Result |
+| --- | --- | --- |
+| OpenStreetMap integration | The map displayed central Ghent without a misleading location marker. The external link and source attribution were present. | Passed |
+| Responsive map layout | At 390 px, the map and its explanatory text were displayed vertically and fitted within the viewport. | Passed |
+| English map content | The map component's headings, instructions, links and privacy information were translated into English. OpenStreetMap's own interface may still be localised. | Passed |
+| Presentation route | The homepage presentation situation linked to the filtered room overview containing The Presentation Room. | Passed |
+| Mobile reservation | A fictional reservation for The Group Table on 9 January 2027, from 12:00 to 13:00, was completed and the "Booking saved" confirmation appeared. | Passed |
+| Analytics script | The analytics script loaded with HTTP status 200. | Passed |
+| Analytics page views | Four page view requests returned HTTP status 200 during the booking test. | Passed |
+| Booking event | A separate event request named `booking_saved` returned HTTP status 200. The inspected payload did not contain the student's name, email address or remarks. | Passed |
+| Analytics dashboard | The production dashboard displayed three visitors and ten page views. The booking confirmation page `/rooms/group-table/booked` showed one visitor and one page view. | Passed |
+| Custom event reporting | Vercel's Hobby plan does not support custom event reporting. Booking confirmation page views are used as an indicator of completed reservations. | Limitation documented |
+| Privacy content | The live privacy page was updated with information about group size, OpenStreetMap and Vercel Web Analytics. | Updated; full privacy review pending |
+| Automated map checks | ESLint and TypeScript checks passed. All 21 automated tests across eight test files passed. | Passed |
+
+These tests were performed by a member of the development team. They do not replace the second external user test or the complete final release check required in chapter 18.
 
 ## Not tested yet
 
@@ -134,7 +161,7 @@ These checks will be performed on the final production website. Results will be 
 | Complete user tasks at mobile widths of 320 px and 390 px on the final version | Mobile visitors could experience difficulties with navigation, room information, filter controls or the reservation form. |
 | Complete keyboard-only navigation on the final version | Some elements may be difficult to reach, operate or identify without a mouse. |
 | Screen reader navigation using software such as VoiceOver | Users relying on assistive technology could miss important availability information or form feedback. |
-| Final map integration, analytics and privacy information | Newly added services could introduce technical issues or require additional privacy information. |
+| Full privacy and integration regression review | Initial map and analytics tests passed, but the final website must still be checked for unexpected tracking, sensitive data and integration issues. |
 
 The final release decision will be made after the second round of user testing and the quality checks in chapter 18.
 
