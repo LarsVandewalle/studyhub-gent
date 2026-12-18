@@ -27,7 +27,7 @@ We use a shared project guide prepared with AI assistance, based on the course m
 
 | Member | Chapters | Main responsibilities | Progress |
 | --- | --- | --- | --- |
-| Lars | 1–8 and 19 | Project setup, repository management, coordination, documentation review, final website improvements and course submissions | Chapters 1–8 and final website improvements completed; chapter 19 and final submission remain |
+| Lars | 1–8 and 19 | Project setup, repository management, coordination, documentation review, final website improvements and course submissions | Chapters 1–8, 19 and final website improvements completed; final submission remain |
 | Matties | 9–10 | Content model, database collections, equipment relationships, migrations and booking functionality | Completed |
 | Casper | 11–13 | Visual identity, accessibility, room filtering and first user test documentation | Completed |
 | Daan | 14 and 18 | Additional pages, homepage, navigation, second user test and final quality checks | Completed |
