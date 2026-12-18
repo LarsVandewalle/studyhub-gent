@@ -141,6 +141,10 @@ export function BookingForm(props: BookingFormProps) {
           <Label htmlFor="groupSize">
             Number of students <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
+             <p className="text-sm text-ink-soft">
+            Include yourself when entering the number of students.
+            Your group must fit within the room&apos;s maximum capacity.
+          </p>
           <Input
             id="groupSize"
             name="groupSize"

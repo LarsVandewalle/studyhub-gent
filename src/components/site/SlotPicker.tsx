@@ -35,6 +35,10 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
         Choose a time <span className="font-normal text-ink-soft">(required)</span>
       </legend>
       {error && <FieldError id="timeSlot-error">{error}</FieldError>}
+      <p className="text-sm text-ink-soft">
+  Each booking reserves the entire study room for one hour.
+  The availability shown below refers to room bookings, not individual seats.
+</p>
       <ul className="grid gap-3 sm:grid-cols-2">
         {slots.map((slot) => {
           const full = slot.placesLeft <= 0
