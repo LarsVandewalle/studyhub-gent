@@ -1,11 +1,11 @@
-
 # Hand-over
 
 **Written by:** Stan  
+**Updated by:** Lars  
 **Project:** StudyHub Ghent  
 **Team:** 5  
 **Team code:** T05-P266  
-**Last updated:** 17 December 2026
+**Last updated:** 18 December 2026
 
 ## Who owns what
 
@@ -16,70 +16,269 @@
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
 | GitHub | Website code, documentation and development history | LarsVandewalle |
-| Vercel | Production website, deployments, environment settings and Web Analytics | Lars Vandewalle, owner of the Vercel project |
+| Vercel | Production website, deployments, environment settings and Web Analytics | Lars Vandewalle, original project owner |
 | Neon | Production and preview databases | Lars Vandewalle, through his original setup account |
 | Vercel Blob | Website images and media storage | Lars Vandewalle, through his original setup account |
 
-
 | Responsibility | Owner (a role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
-| Content | Content model and data | Authorised CMS editors, including Lars and Stan | 17 December 2026: privacy information updated on the live website |
-| Access | Project owner | Lars and authorised administrators | Existing team access confirmed; removal and creation of a new production editor not yet tested |
-| Updates | Releases and repository | Lars and authorised GitHub collaborators | 17 December 2026: code changes, automated checks and deployments verified |
-| Monitoring | Releases and repository, supported by the integrations role | Lars has Vercel dashboard access; team members can test the public website | 17 December 2026: production analytics and a successful reservation verified |
-| Backup and restore | Project owner | Lars Vandewalle | Never: no manual production database backup has been made and no restore has been tested, according to the project owner |
-| Ownership | Project owner | Lars manages the repository and hosting services | Current repository and production website verified on 17 December 2026; ownership transfer not tested |
+| Content | Content model and data | Authorised CMS editors | 17 December 2026: production privacy content updated |
+| Access | Project owner | Lars and authorised administrators | Existing team access confirmed; creation and removal of a new production editor not separately tested |
+| Updates | Releases and repository | Lars and authorised GitHub collaborators | 18 December 2026: final code changes merged in pull request #21 and linked to production |
+| Monitoring | Releases and repository, supported by integrations | Lars has Vercel dashboard access; team members can test the public website | 18 December 2026: functional checks, analytics and Lighthouse audits completed |
+| Backup and restore | Project owner | Lars Vandewalle | 18 December 2026: production backup successfully restored into an isolated local PostgreSQL database |
+| Ownership | Project owner | Lars manages GitHub and hosting services | Existing ownership confirmed; ownership transfer not tested |
 
-- **Who edits which content in `/admin`:** Authorised team members maintain the website pages, study room descriptions, facilities, opening hours and future time slots. Booking records are accessed for testing and administration purposes. Only fictional reservation data should be used.
+- **Who edits which content in `/admin`:** Authorised editors maintain website pages, study room descriptions, facilities, opening information and future time slots.
 
-- **How a new editor gets an account:** The project owner approves access and an authorised administrator creates an account through the Users collection in `/admin`. The necessary permissions should be assigned according to the person's responsibilities. Access should be removed when it is no longer required.
+Booking records are accessed for testing and administration purposes. Only fictional reservation data should be used.
 
-- **What needs a developer:** Changes to the content model, validation rules, booking functionality, filters, navigation, visual design, external integrations and analytics configuration require a developer. Database schema changes require a migration.
+- **How a new editor gets an account:** The project owner approves access and an authorised administrator creates an account through the Users collection in `/admin`. Permissions should be assigned according to the person's responsibilities. Access should be removed when no longer required.
 
-The project owner manages production credentials and hosting access. Secrets must be stored securely in the appropriate service settings and in local environment files. Passwords, API keys and database connection strings must never be committed to GitHub.
+- **What needs a developer:** Changes to the content model, validation rules, booking functionality, filters, navigation, visual design, external integrations and analytics configuration. Database schema changes require a committed migration.
+
+The project owner manages production credentials and hosting access. Passwords, API keys and database connection strings must never be committed to GitHub.
+
+## Project structure and main functionality
+
+StudyHub Ghent offers free, fictional one-hour study room reservations.
+
+The three rooms are:
+
+| Room | Maximum capacity |
+| --- | --- |
+| The Quiet Room | 4 students |
+| The Group Table | 8 students |
+| The Presentation Room | 12 students |
+
+The content model contains four project-specific collections: Rooms, Equipment, Time Slots and Bookings.
+
+The primary user task is reserving an available room. The secondary user task is finding a suitable room according to its facilities and capacity.
+
+The internal Rooms collection slug remains `clinics`.
+
+Each reservation covers an entire study room for one hour. Group sizes must respect the room's maximum capacity.
+
+The website uses consistent ascending room-capacity sorting where room lists are displayed. The final sorting and booking instruction improvements were merged in pull request #21.
+
+## Database backup and recovery
+
+### Production database backup
+
+On 18 December 2026, Lars created a manual backup of the Neon production database using PostgreSQL 18.7.
+
+| Item | Result |
+| --- | --- |
+| Backup date | 18 December 2026 |
+| Backup time | 14:27 CET |
+| Source database | Neon production database |
+| Database version | PostgreSQL 18.7 |
+| Backup tool | pg_dump 18.7 |
+| Archive filename | studyhub-backup-2026-12-18.dump |
+| Archive format | PostgreSQL custom archive |
+| File size | Approximately 82 KiB |
+| Archive entries | 222 |
+| Backup location | Private StudyHub-Backups folder on the project owner's MacBook, outside the GitHub repository |
+| Archive inspection | Passed |
+
+The backup contains the PostgreSQL database structure and records.
+
+The archive must be stored privately because it can contain account information, password hashes and reservation records.
+
+### Restore verification
+
+On the same date, the backup was restored using pg_restore into a newly created, isolated local PostgreSQL 18.7 database.
+
+The temporary server used a private local socket and was not connected to the public website, Vercel or the existing development database.
+
+The following record counts were verified:
+
+| Collection | Production database | Restored database | Result |
+| --- | --- | --- | --- |
+| Study rooms | 3 | 3 | Passed |
+| Equipment | 4 | 4 | Passed |
+| Bookings | 9 | 9 | Passed |
+| CMS pages | 6 | 6 | Passed |
+| Time slots | 90 | 90 | Passed |
+
+All five checked record counts matched the production database.
+
+The production database remained unchanged.
+
+The temporary local test server was stopped after verification.
+
+**Backup and restore status:** Successfully completed on 18 December 2026 for database archive restoration and record-count verification.
+
+### Future backup procedure
+
+The project owner should regularly create private database backups, especially before important migrations or major changes.
+
+Use a direct Neon connection and compatible PostgreSQL client tools.
+
+Keep database backups outside the GitHub repository and store a secure independent copy.
+
+Always verify a backup by restoring it into a separate empty environment before relying on it for production recovery.
+
+Production data must never be reset or deleted simply to test whether a backup works.
+
+A PostgreSQL database backup does not automatically include website images stored in Vercel Blob, Vercel environment settings or the complete deployment. Full application recovery and media recovery have not been independently tested.
 
 ## Left out, and in which order
 
-1. Final functional and accessibility verification: complete the remaining checks for navigation, opening hours, keyboard navigation, mobile usability, privacy and future booking availability. Without these checks, problems could remain undiscovered before evaluation.
+1. Final targeted checks of practical information, privacy consistency and complete room ordering after the final production deployment.
 
-2. Second external user test: observe a new participant completing the primary user task after the changes made in pull request #13. Without this retest, the team cannot confirm that the original navigation problem has been resolved for independent users.
+2. Final release sign-off and verification that all course submission requirements have been completed.
 
-3. Security and dependency review: investigate the dependency vulnerabilities reported during installation and apply appropriate compatible updates through tested pull requests.
+3. Security and dependency review: investigate dependency warnings and apply compatible updates through tested pull requests.
 
-4. Production database backup and restore verification: confirm that recoverable backups exist and test restoration in a separate environment.
+4. Extended accessibility testing: verify the website using a screen reader on mobile devices.
 
-5. Performance optimisation: measure the live homepage and room overview using Lighthouse and investigate performance results below the requirement of 80.
+5. Interrupted booking recovery: test what happens when the connection is lost during or immediately after a booking request.
 
-6. Screen reader testing: verify that students using assistive technology can understand room information, select a time slot and receive appropriate booking feedback.
+6. Further performance optimisation: investigate the desktop Lighthouse Performance scores of 78/100 when practical.
 
-7. Automated reservation emails: students currently receive an on-screen confirmation only. An email service could provide an additional confirmation in a future version.
+7. Regular independent backups and full application recovery testing, including media storage and hosting configuration.
 
-8. Waiting lists: students cannot join a waiting list for a fully booked room. This could be considered if user feedback demonstrates a need for it.
+8. Automatic reservation emails: the current version provides an on-screen confirmation only.
 
-9. Payments: intentionally excluded because all reservations in the fictional study centre are free. This would only be reconsidered if the project became a real service with paid reservations.
+9. Waiting lists: students cannot join a waiting list for fully booked rooms.
 
-- **What does not work yet, or could break:** The complete final release review and second external user test have not yet been documented as completed. External map availability, browser tracking restrictions, expired time slots, dependency updates and database migration errors could affect website functionality. Vercel's Hobby plan does not support custom analytics event reporting.
+10. Payments: intentionally excluded because all reservations in the fictional study centre are free.
 
-- **What to do about it:** Complete chapter 18, follow the test report, resolve confirmed issues through pull requests, verify backup recovery and maintain sufficient future time slots. Use booking confirmation page views as an analytics indicator rather than treating them as an exact count of reservations. If additional reporting becomes necessary, review the analytics decision record.
+- **What does not work yet, or could break:** External map availability, browser tracking restrictions, expired time slots, dependency updates and database migration errors may affect website functionality.
+
+Vercel's Hobby plan does not support custom analytics event reporting.
+
+The database archive has been successfully restored, but full application recovery has not been tested.
+
+- **What to do about it:** Follow the project documentation, investigate confirmed issues through pull requests, monitor future time slot availability and maintain secure database backups.
+
+Use booking confirmation page views as an indicator of completed reservations rather than treating them as an exact booking count.
 
 ## How you will know it works
 
-- **Booking functionality:** Perform one controlled test reservation and check the confirmation page and the Bookings collection in `/admin`. If the number of successfully saved reservations from one valid test is 0, investigate the booking process and production logs.
+### Booking functionality
 
-- **Room availability:** Review the available future time slots for each study room in `/admin` before an evaluation or demonstration. If any room has 0 future available time slots, add suitable new slots.
+Perform one controlled test reservation using made-up details.
 
-- **Website performance:** Run Lighthouse in mobile mode on the production homepage and study room overview during release checks. If the performance score falls below 80, investigate and address the main performance problems.
+Verify that the confirmation page appears and that the reservation is recorded in the Bookings collection in `/admin`.
 
-How to run, change and deploy the site safely:
+If no reservation is saved following a valid booking, investigate the booking process and production logs.
 
-- On your own computer: follow `docs/guides/local-setup.md`. Use Node.js version 22 and personal local environment settings. Update the local repository before starting new work and run the required committed migrations.
+### Room availability
 
-- **Project-specific setup:** Use a local database for development, not the production database. On Windows PowerShell, `npm.cmd` can be used if the npm PowerShell script is blocked. Run the required lint, TypeScript and automated test checks before submitting changes.
+Review future time slots for each study room before an evaluation or demonstration.
 
-- **Content changes:** Authorised editors update pages and records through `/admin`. New study room time slots should correspond to the existing one-hour booking model and contain one available booking place per slot. Check that the changes are visible on the public production website.
+If any room has no future available time slots, add suitable new one-hour slots with one available booking place per slot.
 
-- A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
+### Website performance
 
-- **How a change goes live:** Create a separate branch for each code change. Test the change locally, run the automated checks, create a pull request with an AI note and verify the Vercel preview. After successful checks, merge the pull request into `main`. Confirm that the production deployment is Ready and verify the change on the live website. Documentation changes may be committed directly to `main`.
+Run Lighthouse on the production homepage and study rooms overview.
 
-- **How we go back:** Use Revert on the merged pull request on GitHub. Review and merge the new revert pull request so that the corrected version is built and deployed. After deployment, verify the live website again. A code revert does not automatically undo database migrations or CMS content changes. Database recovery must be planned separately, and production data must never be deleted or reset without a verified recovery process.
+On 18 December 2026, the following results were obtained:
+
+| Page | Device | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- | --- | --- |
+| Homepage | Mobile | 84 | 100 | 96 | 100 |
+| Homepage | Desktop | 78 | 100 | 96 | 100 |
+| Study rooms | Mobile | 84 | 100 | 96 | 100 |
+| Study rooms | Desktop | 78 | 100 | 96 | 100 |
+
+The mobile performance target of at least 80 was achieved on both tested pages.
+
+Investigate the cause if future mobile scores fall below the required target.
+
+### Analytics and external services
+
+Verify that Vercel records page views and that the booking confirmation page can be observed in the dashboard.
+
+Vercel Web Analytics is enabled in the Vercel project. The Production environment includes the following configuration:
+
+`NEXT_PUBLIC_ANALYTICS=vercel`
+
+The free Hobby plan does not include custom event reporting.
+
+Verify that the OpenStreetMap integration and its alternative link remain available on the Contact page.
+
+### Automated checks
+
+The final website changes in pull request #21 passed the following checks on 18 December 2026:
+
+- ESLint.
+- TypeScript.
+- Eight automated test files.
+- All 21 automated tests.
+- Campus Cycle leftovers check.
+
+The leftovers script reported that no Campus Cycle example content remained in the checked code.
+
+## How to run, change and deploy the site safely
+
+### Local development
+
+Follow `docs/guides/local-setup.md` and the starter's setup instructions.
+
+Use Node.js version 22 and personal local environment settings.
+
+Update the local repository before starting new work.
+
+Use a local database for development, not the production database.
+
+Typical commands:
+
+- `git switch main`
+- `git pull`
+- `npm ci`
+- `npm run migrate`
+- `npm run dev`
+
+On Windows PowerShell, `npm.cmd` can be used if the npm script is blocked.
+
+### Content changes
+
+Authorised editors update website pages and records through `/admin`.
+
+New study room time slots should correspond to the one-hour reservation model and contain one available booking place per slot.
+
+After saving changes, verify that the updated content appears on the public production website.
+
+### Code changes
+
+Create a separate Git branch for each code change.
+
+Before submitting a pull request, run:
+
+- `npm run lint`
+- `npm run typecheck`
+- `npm test`
+- `node scripts/ci/leftovers.mjs`
+
+Create a pull request containing an AI note, the relevant preview link and screenshots when visible content changed.
+
+Verify the preview and wait for the automated checks before merging.
+
+### How a change goes live
+
+A change reaches the production website through the `main` branch.
+
+After merging a pull request, confirm that the production deployment is Ready and that the changes are visible on the live website.
+
+Do not use Vercel's "Promote to Production" as a substitute for the agreed production deployment workflow.
+
+Use Redeploy when appropriate and verify that the build log reports:
+
+`MIGRATIONS: verified committed migrations`
+
+Documentation changes may be committed directly to main.
+
+### How we go back
+
+Use Revert on the merged GitHub pull request.
+
+Review and merge the new revert pull request so that the corrected version is built and deployed.
+
+Verify the production website again after deployment.
+
+A code revert does not automatically undo database migrations or CMS content changes.
+
+Database recovery requires a separate verified procedure using an appropriate backup. Production data must never be deleted or reset without a verified recovery plan.
