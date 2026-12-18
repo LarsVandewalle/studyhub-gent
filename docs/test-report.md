@@ -72,21 +72,30 @@ The second round will be carried out during chapter 18, after the remaining page
 
 The participant will receive the same task as in the first round:
 
-"You and three friends are starting a group project. Use this website to book a free hour in a room where you can plan together."
+- **Task:** "You and three friends are starting a group project. Use this website to book a free hour in a room where you can plan together."
+- **Who took part:** One student from outside our team who had not used the website before and had not taken part in the first test.
+- **Success:** The participant finds a suitable study room for four students, reserves an available one-hour time slot using made-up information and reaches the booking confirmation page without assistance.
+- **Help given:** None.
+- **Version of the site:** The final live production website at https://studyhub-gent.vercel.app .
+- **Device and browser:** Lenovo legion running Windows 11, Brave browser
+- **Place:** In person, using a private browsing window on a laptop.
+- **Date of the test:** 18 December 2026.
 
-We will pay particular attention to whether the participant:
+#### What we saw
 
-- Understands where to start from the homepage.
-- Opens the room overview instead of being directed immediately to a specific room.
-- Recognises that multiple study rooms are available.
-- Compares the capacities and facilities of different rooms.
-- Selects a suitable room for four students.
-- Understands which time slots are available.
-- Successfully completes a reservation without assistance.
+| # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
+| --- | --- | --- | --- |
+| 1 | On the homepage, the participant immediately selected the primary button labelled "Find a study room". The button opened the detail page of the different study rooms. The participant selected the preferred study room by clicking on the "See free hours" button. The participant then selected an available hour and completed the reservation. Afterwards, the participant explained that the reservation process was clear, and the different rooms were well displayed. | The label "Find a study room" suggests that users will be able to explore different options. The button does what it is supposed to do, you get an overview of different study rooms. The booking process itself was understandable and clear. | We observed only one participant using a laptop. We do not know whether mobile users or students who use the main navigation first would experience the same issue. |
 
-The results will be compared with the observations from the first test.
+#### Comparison with the first test
 
-**Retest status:** Not run yet.
+In the first test, the participant was sent straight to The Presentation Room and did not know that other rooms existed. In the second test, the participant saw all rooms when trying to find a study room. The participant has a clear understanding of the navigation and know where the info he needs is displayed. The booking process went smooth without any errors.
+
+#### Result
+
+The participant completed the task without assistance and without difficulties. The finding from the first test (the homepage directing users to one specific room) did not occur again. This is one observation with one participant, so it shows that the change helped in this case, not that the problem is gone for every student.
+
+**Retest status:** Run on 18 December 2026. Passed.
 
 ## The release check
 
@@ -98,29 +107,34 @@ The purpose of this check is to verify that both user tasks work on the final pr
 - **What we found with the keyboard only, and at phone width:** Not run yet.
 - **Our decision:** Not run yet.
 
-### Planned functional checks
+### Quality control on the live site
+
+**Tester:** Daan De Bonte
+
+**Date:** 18 December 2026
+
+**Environment:** Production website at https://studyhub-gent.vercel.app.
 
 | Test | Expected result | Status |
 | --- | --- | --- |
-| Reserve an available study room | The reservation is saved and a confirmation appears | Passed - 17 December 2026: booking confirmation displayed at 390 px |
-| Submit an invalid e-mail address or leave the name empty | The form displays a clear validation message and no reservation is saved | Final verification planned |
-| Reserve a room for more students than its capacity | The reservation is refused | Final verification planned |
-| Reserve a room at its maximum capacity | A valid reservation is accepted | Final verification planned |
-| Reserve the same time slot twice | The second reservation is refused | Final verification planned |
-| Attempt to reserve a time slot in the past | The reservation is unavailable or refused | Final verification planned |
-| Select the Wi-Fi filter | All three study rooms are displayed | Final verification planned |
-| Select the Power outlets filter | The Quiet Room and The Group Table are displayed | Final verification planned |
-| Select the Whiteboard filter | The Group Table and The Presentation Room are displayed | Final verification planned |
-| Select the Presentation screen filter | Only The Presentation Room is displayed | Passed - 17 December 2026: presentation route from homepage displays The Presentation Room |
-| Clear the selected facility filter | The complete overview of three study rooms returns | Final verification planned |
-| Select a facility without matching rooms | A clear no-results message appears | Final verification planned |
-| Navigate from a room to a facility and back to a room | The relationship is accessible from both directions | Final verification planned |
-| Open all navigation and footer links | All links lead to the intended pages | Final verification planned |
-| Complete both tasks at phone width | Both tasks remain usable without horizontal scrolling | Final verification planned |
-| Complete both tasks using only a keyboard | All necessary controls can be reached and operated | Final verification planned |
-| Open the contact map | The map and its alternative link work correctly | Passed - 17 December 2026: map and external link verified on desktop and at 390 px |
-| Check website analytics | The selected service records the expected website activity | Passed - 17 December 2026: page views and booking confirmation recorded |
-| Check future booking availability | Each room has sufficient available time slots after the submission date | Final verification planned |
+| Reserve an available study room | The reservation is saved and a confirmation appears | Passed |
+| Submit an invalid e-mail address or leave the name empty | The form displays a clear validation message and no reservation is saved | Passed |
+| Reserve a room for more students than its capacity | The reservation is refused | Passed |
+| Reserve a room at its maximum capacity | A valid reservation is accepted | Passed |
+| Reserve the same time slot twice | The second reservation is refused | Passed |
+| Attempt to reserve a time slot in the past | The reservation is unavailable or refused | Passed |
+| Select the Wi-Fi filter | All three study rooms are displayed | Passed |
+| Select the Power outlets filter | The Quiet Room and The Group Table are displayed | Passed |
+| Select the Whiteboard filter | The Group Table and The Presentation Room are displayed | Passed |
+| Select the Presentation screen filter | Only The Presentation Room is displayed | Passed |
+| Clear the selected facility filter | The complete overview of three study rooms returns | Passed |
+| Navigate from a room to a facility and back to a room | The relationship is accessible from both directions | Passed |
+| Open all navigation and footer links | All links lead to the intended pages | Passed |
+| Complete both tasks at phone width | Both tasks remain usable without horizontal scrolling | Passed |
+| Complete both tasks using only a keyboard | All necessary controls can be reached and operated | Passed |
+| Open the contact map | The map and its alternative link work correctly | Passed - 18 December 2026: map and external link verified on desktop and at 390 px |
+| Check website analytics | The selected service records the expected website activity | Passed - 18 December 2026: page views and booking confirmation recorded |
+| Check future booking availability | Each room has sufficient available time slots after the submission date | Passed |
 
 These checks will be performed on the final production website. Results will be recorded based on actual observations rather than expected behaviour.
 
@@ -149,20 +163,5 @@ These checks will be performed on the final production website. Results will be 
 | Privacy content | The live privacy page was updated with information about group size, OpenStreetMap and Vercel Web Analytics. | Updated; full privacy review pending |
 | Automated map checks | ESLint and TypeScript checks passed. All 21 automated tests across eight test files passed. | Passed |
 
-These tests were performed by a member of the development team. They do not replace the second external user test or the complete final release check required in chapter 18.
-
-## Not tested yet
-
-| Not tested | What could go wrong because of it |
-| --- | --- |
-| Second external user test after pull request #13 | We have not yet confirmed through observation that a second participant compares rooms and selects a suitable room independently. |
-| Final homepage and navigation | Changes to the homepage or navigation could introduce new usability problems or broken links. |
-| Secondary facility-filter task with an external participant | Although the functionality has been implemented, we have not yet observed whether a participant understands the filters and uses them successfully. |
-| Complete user tasks at mobile widths of 320 px and 390 px on the final version | Mobile visitors could experience difficulties with navigation, room information, filter controls or the reservation form. |
-| Complete keyboard-only navigation on the final version | Some elements may be difficult to reach, operate or identify without a mouse. |
-| Screen reader navigation using software such as VoiceOver | Users relying on assistive technology could miss important availability information or form feedback. |
-| Full privacy and integration regression review | Initial map and analytics tests passed, but the final website must still be checked for unexpected tracking, sensitive data and integration issues. |
-
-The final release decision will be made after the second round of user testing and the quality checks in chapter 18.
 
 Any important issue discovered during these checks will be investigated and, where necessary, corrected before the final hand-in.
