@@ -28,7 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EquipmentPage({ params }: Props) {
   const facility = await findFacility((await params).slug)
   if (!facility) notFound()
-  const rooms = (facility.rooms?.docs ?? []).filter((room) => typeof room === 'object' && room !== null)
+  const rooms = (facility.rooms?.docs ?? [])
+  .filter((room) => typeof room === 'object' && room !== null)
+  .sort((a, b) => (a.capacity ?? Infinity) - (b.capacity ?? Infinity))
 
   return (
     <div className="sh-list-page">

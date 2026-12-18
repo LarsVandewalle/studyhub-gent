@@ -43,7 +43,7 @@ export default async function HomePage() {
   const [pages, media, spaces, facilities] = await Promise.all([
     payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1, depth: 0 }),
     payload.find({ collection: 'media', where: { filename: { contains: 'studyhub-home' } }, limit: 1, depth: 0 }),
-    payload.find({ collection: 'clinics', sort: 'name', limit: 6, depth: 1, joins: false }),
+    payload.find({ collection: 'clinics', sort: 'capacity', limit: 6, depth: 1, joins: false }),
     payload.find({ collection: 'equipment', sort: 'name', limit: 12, depth: 0, joins: false }),
   ])
   const home = pages.docs[0]
@@ -205,7 +205,7 @@ export default async function HomePage() {
         <div>
           <h2 id="cta-title">Ready to study?</h2>
           <p>
-            StudyHub Gent is a project by UGent students. You can try out a booking here, but no real room
+            StudyHub Ghent is a project by UGent students. You can try out a booking here, but no real room
             is reserved.
           </p>
         </div>
