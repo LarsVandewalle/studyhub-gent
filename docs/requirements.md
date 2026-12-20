@@ -32,7 +32,7 @@ The results below record the most recent documented evidence. Functional checks 
 
 ## Additional technical verification
 
-On 18 December 2026, the final website changes passed ESLint, TypeScript, all 21 automated tests across eight test files and the Campus Cycle leftovers check.
+On 18 December 2026, the final website changes passed ESLint, TypeScript, all 21 automated tests across eight test files and the example leftovers check.
 
 The production database was also backed up and successfully restored into an isolated local PostgreSQL 18.7 database.
 
