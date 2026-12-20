@@ -208,9 +208,9 @@ The final website changes in pull request #21 passed the following checks on 18 
 - TypeScript.
 - Eight automated test files.
 - All 21 automated tests.
-- Campus Cycle leftovers check.
+- Example leftovers check.
 
-The leftovers script reported that no Campus Cycle example content remained in the checked code.
+The leftovers script reported that no example content remained in the checked code.
 
 ## How to run, change and deploy the site safely
 
