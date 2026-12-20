@@ -128,7 +128,7 @@ The following technical checks passed:
 | TypeScript | Passed |
 | Automated test files | 8 of 8 passed |
 | Automated tests | 21 of 21 passed |
-| Campus Cycle leftovers | None found |
+| Example leftovers | None found |
 
 The production deployment was linked to merged pull request #21.
 
