@@ -41,7 +41,7 @@ Lars is the project owner and coordinates the overall development process. His r
 - Configuring Vercel, Neon, Vercel Blob and preview database cleanup.
 - Setting up and testing the local development environment.
 - Adding the team code to the website.
-- Removing the original Campus Cycle example content.
+- Removing the original example content.
 - Introducing the StudyHub Ghent identity and initial website content.
 - Configuring the initial CMS content.
 - Preparing and maintaining D0, D1, D2 and D3.
