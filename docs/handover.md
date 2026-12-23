@@ -157,10 +157,9 @@ Use booking confirmation page views as an indicator of completed reservations ra
 
 ## How you will know it works
 
-Bookings saved. Read in /admin → Bookings, every week and after every release: make one test booking with made-up details on the live site. If the confirmation page does not appear, or 0 bookings are saved after a valid booking, check the booking process and the production logs in Vercel. If there are no real bookings on two Saturdays in a row, try the booking task from start to end.
-Mobile performance. Read with Lighthouse on the live home page and /rooms, every month and after every design change. If the mobile Performance score falls below 80 on either page, find and fix the cause before the next release.
-Page views. Read in Vercel Web Analytics, every month. If the views of /rooms fall by half from one month to the next, or the dashboard shows 0 views in a week, check that the menu and the home page still link to /rooms and that NEXT_PUBLIC_ANALYTICS=vercel is still set in Production.
-
+- Bookings saved: from the Bookings list in /admin, every week and after every release. If 0 bookings are saved after one valid test booking on the live site, or there are no real bookings on 2 Saturdays in a row, try the booking task from start to end and check the production logs in Vercel.
+- Mobile performance: from Lighthouse on the live home page and /rooms, every month and after every design change. If the mobile Performance score falls below 80 on either page, find and fix the cause before the next release.
+- Views of the study rooms page: from Vercel Web Analytics, every month. If the views of /rooms fall by half from one month to the next, check that the menu and the home page still link to /rooms and that NEXT_PUBLIC_ANALYTICS=vercel is still set in Production.
 
 On 18 December 2026, Lighthouse gave these scores:
 
