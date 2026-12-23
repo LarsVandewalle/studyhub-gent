@@ -4,7 +4,7 @@
 **Team:** 5  
 **Team code:** T05-P266  
 **Project owner:** Lars  
-**Last updated:** 18 December 2026
+**Last updated:** 23 December 2026
 
 ## Members, roles and pairs
 
@@ -27,7 +27,7 @@ We use a shared project guide prepared with AI assistance, based on the course m
 
 | Member | Chapters | Main responsibilities | Progress |
 | --- | --- | --- | --- |
-| Lars | 1–8 and 19 | Project setup, repository management, coordination, documentation review, final website improvements and course submissions | Chapters 1–8, 19 and final website improvements completed; final submission remain |
+| Lars | 1–8 and 19 | Project setup, repository management, coordination, documentation review, final website improvements and course submissions | Chapters 1–8, 19 and final website improvements completed; final submission also done |
 | Matties | 9–10 | Content model, database collections, equipment relationships, migrations and booking functionality | Completed |
 | Casper | 11–13 | Visual identity, accessibility, room filtering and first user test documentation | Completed |
 | Daan | 14 and 18 | Additional pages, homepage, navigation, second user test and final quality checks | Completed |
