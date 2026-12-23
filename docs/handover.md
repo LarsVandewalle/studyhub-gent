@@ -157,69 +157,23 @@ Use booking confirmation page views as an indicator of completed reservations ra
 
 ## How you will know it works
 
-### Booking functionality
+Bookings saved. Read in /admin → Bookings, every week and after every release: make one test booking with made-up details on the live site. If the confirmation page does not appear, or 0 bookings are saved after a valid booking, check the booking process and the production logs in Vercel. If there are no real bookings on two Saturdays in a row, try the booking task from start to end.
+Mobile performance. Read with Lighthouse on the live home page and /rooms, every month and after every design change. If the mobile Performance score falls below 80 on either page, find and fix the cause before the next release.
+Page views. Read in Vercel Web Analytics, every month. If the views of /rooms fall by half from one month to the next, or the dashboard shows 0 views in a week, check that the menu and the home page still link to /rooms and that NEXT_PUBLIC_ANALYTICS=vercel is still set in Production.
 
-Perform one controlled test reservation using made-up details.
 
-Verify that the confirmation page appears and that the reservation is recorded in the Bookings collection in `/admin`.
-
-If no reservation is saved following a valid booking, investigate the booking process and production logs.
-
-### Room availability
-
-Review future time slots for each study room before an evaluation or demonstration.
-
-If any room has no future available time slots, add suitable new one-hour slots with one available booking place per slot.
-
-### Website performance
-
-Run Lighthouse on the production homepage and study rooms overview.
-
-On 18 December 2026, the following results were obtained:
+On 18 December 2026, Lighthouse gave these scores:
 
 | Page | Device | Performance | Accessibility | Best Practices | SEO |
-| --- | --- | --- | --- | --- | --- |
-| Homepage | Mobile | 84 | 100 | 96 | 100 |
-| Homepage | Desktop | 78 | 100 | 96 | 100 |
+|---|---|---|---|---|---|
+| Home page | Mobile | 84 | 100 | 96 | 100 |
+| Home page | Desktop | 78 | 100 | 96 | 100 |
 | Study rooms | Mobile | 84 | 100 | 96 | 100 |
 | Study rooms | Desktop | 78 | 100 | 96 | 100 |
 
-The mobile performance target of at least 80 was achieved on both tested pages.
+Before an evaluation or a demonstration, the content owner checks in /admin → Time Slots that every room has future slots, and adds one-hour slots with 1 place where a room has none. The Contact page keeps its OpenStreetMap map and the link below it. The free Hobby plan of Vercel does not report custom events, so the booking confirmation page is followed as a page view.
 
-Investigate the cause if future mobile scores fall below the required target.
-
-### Analytics and external services
-
-Verify that Vercel records page views and that the booking confirmation page can be observed in the dashboard.
-
-Vercel Web Analytics is enabled in the Vercel project. The Production environment includes the following configuration:
-
-`NEXT_PUBLIC_ANALYTICS=vercel`
-
-The free Hobby plan does not include custom event reporting.
-
-Verify that the OpenStreetMap integration and its alternative link remain available on the Contact page.
-
-### Automated checks
-
-The final website changes in pull request #21 passed all required automated checks on 18 December 2026.
-
-The following measurable results were achieved:
-
-- **ESLint:** 0 errors.
-- **TypeScript:** 0 type errors.
-- **Automated tests:** 8 test files executed successfully.
-- **Test results:** All 21 automated tests passed (21/21).
-- **Example leftovers check:** 0 example content items found in the checked code.
-
-Before every future production release, the responsible developer must:
-
-1. Run `npm run lint` and resolve all errors until the result is 0 errors.
-2. Run `npm run typecheck` and resolve all type errors until the result is 0 errors.
-3. Run `npm test` and verify that all automated tests pass.
-4. Run `node scripts/ci/leftovers.mjs` and verify that 0 example content items remain.
-
-The developer responsible for the release must confirm that all four checks pass before merging the pull request into the main branch.
+The final changes, in pull request #21, passed all checks on 18 December 2026: ESLint and TypeScript gave 0 errors, all 21 tests in the 8 test files passed, and the leftovers check found 0 example items. Before every merge into main, the developer who releases the change runs npm run lint, npm run typecheck, npm test and node scripts/ci/leftovers.mjs, and merges only when all four pass.
 
 ## How to run, change and deploy the site safely
 
