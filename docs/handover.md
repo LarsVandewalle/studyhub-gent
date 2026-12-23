@@ -5,7 +5,7 @@
 **Project:** StudyHub Ghent  
 **Team:** 5  
 **Team code:** T05-P266  
-**Last updated:** 18 December 2026
+**Last updated:** 23 December 2026
 
 ## Who owns what
 
@@ -202,15 +202,24 @@ Verify that the OpenStreetMap integration and its alternative link remain availa
 
 ### Automated checks
 
-The final website changes in pull request #21 passed the following checks on 18 December 2026:
+The final website changes in pull request #21 passed all required automated checks on 18 December 2026.
 
-- ESLint.
-- TypeScript.
-- Eight automated test files.
-- All 21 automated tests.
-- Example leftovers check.
+The following measurable results were achieved:
 
-The leftovers script reported that no example content remained in the checked code.
+- **ESLint:** 0 errors.
+- **TypeScript:** 0 type errors.
+- **Automated tests:** 8 test files executed successfully.
+- **Test results:** All 21 automated tests passed (21/21).
+- **Example leftovers check:** 0 example content items found in the checked code.
+
+Before every future production release, the responsible developer must:
+
+1. Run `npm run lint` and resolve all errors until the result is 0 errors.
+2. Run `npm run typecheck` and resolve all type errors until the result is 0 errors.
+3. Run `npm test` and verify that all automated tests pass.
+4. Run `node scripts/ci/leftovers.mjs` and verify that 0 example content items remain.
+
+The developer responsible for the release must confirm that all four checks pass before merging the pull request into the main branch.
 
 ## How to run, change and deploy the site safely
 
